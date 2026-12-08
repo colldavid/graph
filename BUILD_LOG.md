@@ -176,3 +176,36 @@ which is one more reason to collect ratings early.
 - **New people at a known organisation become members of it.** A LinkedIn contact at Fernhollow Capital is
   only useful if routes into Fernhollow can end at them, so the resolver's new people get an affiliation (and
   role) from the organisation named in their source record.
+
+## 8. Command line, briefs and the demo page
+
+- `src/deshgraph/cli.py`: `deshgraph validate | path | why | route | match | plan | connectors | gaps | brief |
+  demo | export | resolve | review | forget | calibrate | simulate | evaluate | openalex | formd | patents |
+  linkedin`. People and organisations can be given by ID or exact name. `--redact` shows IDs instead of names
+  everywhere, including the HTML and GraphML.
+- `src/deshgraph/report.py`: route text in the brief's format, `why` explanations (every item with base x fade),
+  per-ask HTML briefs (fit with its source and rationale, reach, routes with evidence, alternatives, good fits
+  the network cannot reach, and a **draft note for the Center to send to the connector, never sent
+  automatically**), and the one-page demo: headline tiles, three example introductions, a network picture,
+  reach into each target organisation, this month's plan vs the overload a naive plan causes, strongest
+  connectors, the simulated-world validation, and what the pilot needs next.
+- Charts follow the dataviz method: role colours from a fixed categorical order, validated with the palette
+  script for light and dark (light mode warns on contrast for 4 slots, so every node carries a visible name
+  label and every chart has a table alongside), thin marks, hover tooltips, a separate dark palette.
+- **Milestone 1 done-check:** `deshgraph path P001 P014` prints
+  `Dana Ortiz -> Sam Reyes 0.60 mentoring, 2026` then `Sam Reyes -> Lee Novak 0.50 co-inventors, patent
+  US-FIX-0201, 2026`, estimate 0.30, exactly the brief's example.
+- Commands that write refuse to touch the committed fixtures unless told to (`--allow-fixtures`), and `forget`
+  needs `--yes`.
+- **Tests: 90 passing.** New: the Milestone 1 check, names as arguments, validation, **no name leaks in any
+  redacted output** (text, HTML, briefs, GraphML), the demo builds every file, the fixture guard, and calibrate
+  plan/fit from the command line.
+
+### Fixes found by rendering the page and looking at it
+- Two of the three "example introductions" were "you already know this Catalyst", which shows no introduction.
+  Examples now prefer the best suggestion that goes through a connector.
+- The draft note pasted raw evidence text into a message meant for a person. It now says it plainly
+  ("you told us they would take a request from you", "you are co-inventors on a patent").
+- Lines ran through name labels in the network picture; labels now have a surface-coloured halo.
+- With only 7 ratings, calibration freed one parameter: Brier improved but ranking got worse, and the
+  safeguard correctly refused to recommend it. The note now says which check failed.

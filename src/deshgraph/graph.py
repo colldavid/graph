@@ -13,8 +13,8 @@ capped at max_weight. With no request log every factor is 1.0, which is the brie
 
 Search is an exact depth-limited enumeration (max 3 hops by default) with pruning: a partial
 route that cannot stay above `min_route` is abandoned. Routes into an organisation end at
-any current member. Results are diversified so the k routes use different first
-connectors, which is what makes "at least one works" meaningful.
+any current member. Results are diversified so the k routes share no connector at all,
+which is what makes "at least one works" meaningful.
 """
 
 from __future__ import annotations

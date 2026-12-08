@@ -230,7 +230,10 @@ def calibrate(labels: list[Label], cfg: Config, seed: int = 0) -> Calibration:
     auc_ok = math.isnan(cal.cv_auc_after) or math.isnan(cal.cv_auc_before) or cal.cv_auc_after >= cal.cv_auc_before - 0.02
     cal.recommended = bool(free) and better_brier and auc_ok
     if free and not cal.recommended:
-        cal.notes.append("fitted values did not predict held-out ratings better: keep the current config")
+        if not better_brier:
+            cal.notes.append("fitted values did not predict held-out ratings better (Brier): keep the current config")
+        else:
+            cal.notes.append("fitted values ranked held-out ratings worse (AUC), likely too few ratings: keep the current config")
     return cal
 
 
