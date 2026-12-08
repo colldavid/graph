@@ -64,3 +64,30 @@ All data in this repository is **invented**. Real inputs go in `data/private/`, 
   at any current member of the target organisation.
 - **Connector ranking counts what the Center needs.** "Brokerage" sums the reach of routes a person carries
   from active startups to target organisations. Weighted betweenness is reported alongside, as the brief asked.
+
+## 4. Identity resolution, review queue and deletion (handoff sections 7 and 11)
+
+- `src/deshgraph/names.py`: name parsing ("Last, First M.", titles, suffixes, accents, particles such as
+  "van der"), about 60 nickname groups, compound last names, and organisation-name normalization.
+- `src/deshgraph/match.py`: the resolver. Sources produce **mentions** (a name plus context) on **items**
+  (a paper, patent, filing). People are recomputed from mentions and saved decisions on every run:
+  1. automatic match only on a saved source ID or a saved review answer;
+  2. a suggestion needs a compatible name **and** an agreeing fact (shared organisation, or appearing with
+     people already linked to the candidate);
+  3. every suggestion goes to `review_queue.csv`; answers move to `review_decisions.csv` and a "yes" also
+     saves the source ID, so nothing is asked twice;
+  4. otherwise people stay separate. New people only enter under the growth limit (linked to 2+ seed people,
+     or at a target organisation). It also flags possible duplicate people already in `people.csv`.
+- `src/deshgraph/ledger.py`: idempotent imports, regeneration of source-derived evidence (so reversing a
+  decision removes the links it created), the review workflow, and `forget`.
+- **Tests: 56 passing.** New: every resolution rule on an invented import with the hard cases (a saved ID, a
+  new ID for a known person, a homonym, growth-limit in and out, a target-organisation contact), re-running
+  creates no duplicates, a "yes" saves the ID and stops the question repeating, merges reverse when the row
+  is deleted, a "no" beats a later "yes", and forget survives re-import.
+
+### Decisions
+- **Forget leaves hashes, not names.** `forgotten.csv` keeps only SHA-256 hashes of the normalized name and
+  source IDs. Without this, the next import of public papers would quietly re-create the deleted person.
+  Trade-off: someone with exactly the same name is also skipped by the growth rule until added by hand.
+- **Homonyms are kept apart even when they qualify.** A second "Lee Novak" who links to two seed people
+  becomes a new person; they are never merged into the existing one without a reviewed "yes".
