@@ -117,3 +117,38 @@ All data in this repository is **invented**. Real inputs go in `data/private/`, 
   its own rationale.
 - **Demo fixture tweaks:** two invented organisations gained a sector so the gap report has realistic
   unreachable candidates, and Sam's capacity is 2 a month, so the demo shows the allocator working.
+
+## 6. Calibration and a simulated world with ground truth
+
+- `src/deshgraph/calibrate.py`: re-estimates the formula's own numbers (one score per evidence type, plus
+  the half-life) from people's ratings. A parameter is only freed when 5+ ratings involve it; a Gaussian prior
+  keeps values near the starting ones unless the data clearly disagrees; 5-fold cross-validation (Brier and
+  AUC on held-out ratings) decides whether the result is "recommended". It writes a separate proposed YAML
+  file and never overwrites `config/scoring.yaml`. `plan()` picks which pairs to ask about, stratified by
+  evidence type and weight level, skipping pairs already rated.
+- `src/deshgraph/simulate.py`: an invented community of about 75 people with hidden **true** relationships
+  (true parameters deliberately different from the starting config, unrecorded friendships, personal
+  generosity) and noisy observations (missing papers, LinkedIn only for exporters, 40-author papers, name
+  variants, OpenAlex splitting one person into two IDs, homonyms).
+- `src/deshgraph/evaluate.py`: scores each part against the truth, each next to a naive baseline.
+- **Tests: 74 passing.** New: the fast calibration predictor equals the scoring module exactly; the simulator
+  gives identical output under different hash seeds; and the evaluation thresholds below.
+
+### Results on simulated data (seed 7; seeds 11 and 23 are similar)
+| Part | Engine | Naive baseline |
+|---|---|---|
+| Identity resolution | precision 1.000, **0 wrong merges**, recall 0.85 after review | name-only: 3 wrong merges |
+| Tie strength (AUC, real working ties) | 0.92 | counting shared records: 0.77 |
+| Routes (true success of chosen route) | 0.071 | shortest-hop route: 0.059 |
+| Calibration (mean param error) | 0.083 -> 0.058; held-out Brier 0.036 -> 0.028 | |
+
+An honest finding: **before calibration the engine is optimistic** about routes (estimate 0.13 vs true
+0.07). Calibration on ~160 ratings narrows that (0.105 vs 0.073). The real pilot should expect the same,
+which is one more reason to collect ratings early.
+
+### Fixes found by the simulation
+- **The simulator was not deterministic across runs.** It iterated over Python sets, whose order changes per
+  process. All such loops are sorted now; a test runs it under two hash seeds and compares.
+- **The optimizer silently returned the starting values on one seed.** The loss has kinks (strongest item per
+  category), which stalled L-BFGS-B's line search on its first step. Calibration now uses Powell
+  (derivative-free, bounded) and keeps a gradient polish only when it lowers the loss.
