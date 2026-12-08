@@ -1,0 +1,98 @@
+# All weights and limits for the connection engine.
+#
+# Every number here is an ESTIMATE. None has been tested against real introductions yet.
+# Starting values come from the handoff brief (section 8). `deshgraph calibrate fit` proposes
+# replacements from people's own ratings and writes them to a separate file for review;
+# it never overwrites this one.
+
+# Year used for fading. null = the current calendar year.
+current_year: null
+
+# Evidence loses half its strength every `half_life_years`.
+half_life_years: 5
+# Age assumed when an item has no year.
+unknown_year_age: 10
+
+# Step 1: score for one piece of evidence, by link type.
+evidence:
+  cofounder:   {category: company,   score: 0.9}
+  same_filing: {category: company,   score: 0.4}
+  coinventor:  {category: research,  score: 0.5}
+  coauthor:
+    category: research
+    # Score by number of authors. Over the largest band (25): ignored.
+    # Unknown author count: the lowest band score is used, to stay conservative.
+    by_team_size:
+      - {max_people: 10, score: 0.4}
+      - {max_people: 25, score: 0.2}
+  mentored:    {category: mentoring, score: 0.6}
+  co_grantee:  {category: center,    score: 0.4}
+  event:       {category: center,    score: 0.05}
+  # LinkedIn is not faded: the connected date says nothing about when people last spoke.
+  linkedin:    {category: linkedin,  score: 0.1, fades: false}
+
+# Step 3: one value per category.
+categories:
+  company:   {combine: max}
+  # Papers and patents share a category because they often come from one project.
+  # value = min(cap, strongest + per_extra_item * fade(item) for every other item)
+  research:  {combine: capped_sum, per_extra_item: 0.05, cap: 0.8}
+  mentoring: {combine: max}
+  center:    {combine: max}
+  linkedin:  {combine: max}
+
+# Step 5: people's own answers replace the calculated weight, in one direction only.
+ratings:
+  gladly: 0.9
+  could_ask: 0.5
+  barely_know: 0.05
+  "no": 0.0          # 0 removes the link in that direction
+
+graph:
+  min_weight: 0.02   # links weaker than this are dropped
+  max_weight: 0.99   # no link is treated as certain
+  max_hops: 3        # longest introduction chain suggested
+  k_paths: 3         # routes returned per query
+  min_route: 0.005   # routes weaker than this are not reported
+
+# A connector's track record adjusts every route through them.
+# factor = posterior mean / prior mean, so it is exactly 1.0 until there is data.
+responsiveness:
+  prior: [4.0, 1.0]            # Beta(accepted, declined) pseudo-counts
+  min_factor: 0.5
+  max_factor: 1.25
+  accepted_statuses: [accepted, met, outcome]
+  declined_statuses: [declined, no_response]
+
+# How well a resource matches a startup's ask (used only when no agent-supplied fit exists).
+fit:
+  base: 0.4          # category matches
+  sector: 0.3        # times the share of the ask's sectors the offer covers
+  stage: 0.15        # stage listed by the offer (half credit when the offer lists none)
+  text: 0.15         # word overlap between descriptions
+  related_penalty: 0.8
+  related_categories:
+    pilot: [partnership]
+    partnership: [pilot]
+    funding: []
+    manufacturing: [testing]
+    testing: [manufacturing]
+
+# Monthly matching of asks to routes.
+allocation:
+  max_per_ask: 3
+  candidates_per_target: 3     # alternative routes the allocator may choose between
+  target_org_capacity: 2       # introductions into one organisation per month
+  connector_capacity:          # requests per connector per month, by role
+    default: 2
+    catalyst: 3
+    founder: 2
+    faculty: 1
+    investor: 1
+    corporate: 1
+
+# Calibration from ratings.
+calibration:
+  min_labels_per_param: 5      # a score is only re-fitted when this many ratings involve it
+  prior_strength: 4.0          # pull toward the starting values (higher = more conservative)
+  folds: 5
