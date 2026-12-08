@@ -1,0 +1,26 @@
+# --- Privacy first: real data never enters git -------------------------
+# Real inputs, API caches and outputs live here, and only here.
+data/private/
+# Generated demo output (run `deshgraph demo` to rebuild it).
+out/
+# Secrets (API keys, SEC contact string).
+.env
+
+# Data files are ignored everywhere except the invented fixtures.
+*.csv
+*.tsv
+*.zip
+*.graphml
+*.parquet
+!data/fixtures/**
+
+# --- Python -------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.hypothesis/
+.coverage
