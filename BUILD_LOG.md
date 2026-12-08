@@ -209,3 +209,15 @@ which is one more reason to collect ratings early.
 - Lines ran through name labels in the network picture; labels now have a surface-coloured halo.
 - With only 7 ratings, calibration freed one parameter: Brier improved but ranking got worse, and the
   safeguard correctly refused to recommend it. The note now says which check failed.
+
+## 9. README and environment template
+
+- `README.md`: quick start, the questions and their commands, how it works, the data directory, the exact steps
+  from the demo to real data (each one marked by what input it needs), privacy, development.
+- `.env.example`: `OPENALEX_API_KEY`, `DESHGRAPH_DATA`, `DESHGRAPH_OFFLINE`. `.env` itself is git-ignored.
+
+## Where this stops
+
+Everything that can be built without real input is built and tested (90 tests). The next steps need people:
+the pilot's starting list, approval for internal records and LinkedIn exports, about 30 ratings, and a log of
+real introductions. See "From the demo to real data" in the README.
