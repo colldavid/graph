@@ -1,0 +1,24 @@
+person_id,org_id,relation,title,start_year,end_year
+P001,O001,founder,CEO,2023,
+P002,O001,founder,CTO,2023,
+P003,O010,faculty,Principal investigator,2010,
+P003,O001,advisor,Faculty lead,2023,
+P004,O030,employee,VP Manufacturing,2012,2024
+P005,O002,founder,CEO,2021,
+P006,O002,founder,CTO,2021,
+P007,O011,faculty,Principal investigator,2014,
+P007,O002,advisor,Faculty lead,2021,
+P008,O021,partner,Partner,2015,2022
+P009,O003,founder,CEO,2022,
+P010,O012,faculty,Principal investigator,2009,
+P010,O003,founder,Scientific co-founder,2022,
+P011,O031,employee,Director of Business Development,2014,2023
+P012,O020,partner,Partner,2017,
+P013,O021,partner,Partner,2019,
+P014,O030,employee,VP Research and Development,2016,
+P015,O031,employee,Head of Business Development,2020,
+P016,O040,employee,Head of Business Development,2019,
+P017,O011,member,Postdoctoral researcher,2022,
+P018,O013,faculty,Principal investigator,2012,
+P019,O004,founder,CEO,2012,2018
+P020,O004,founder,COO,2012,2018

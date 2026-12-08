@@ -1,0 +1,8 @@
+rater,contact,rating,date,kind
+P011,P009,gladly,2026-10-01,would_introduce
+P008,P005,could_ask,2026-09-15,would_introduce
+P004,P016,gladly,2026-11-02,would_respond
+P008,P013,gladly,2026-09-15,would_respond
+P011,P015,could_ask,2026-10-01,would_respond
+P004,P012,barely_know,2026-11-02,would_respond
+P019,P020,no,2026-08-20,would_introduce

@@ -1,0 +1,7 @@
+request_id,date,ask_id,connector_id,target_id,status,note
+R001,2026-06-10,,P008,P013,declined,Busy quarter
+R002,2026-07-02,,P008,P012,declined,
+R003,2026-08-15,,P008,P013,accepted,Introduction made
+R004,2026-09-03,,P011,P015,accepted,Meeting held
+R005,2026-10-12,,P011,P013,accepted,
+R006,2026-12-02,A003,P004,P014,asked,Waiting for reply

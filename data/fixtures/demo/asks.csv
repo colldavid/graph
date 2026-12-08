@@ -1,0 +1,6 @@
+ask_id,startup_id,category,sectors,stage,description,date,status
+A001,O001,manufacturing,water;materials,seed,"Produce 200 membrane modules for customer field trials by Q2: need a manufacturer for small-batch module assembly",2026-11-20,open
+A002,O001,funding,water;climate,seed,"Raise a seed extension to fund a pilot production line",2026-11-20,open
+A003,O002,pilot,robotics;industrial,seed,"Find an industrial site to pilot inspection robots in confined spaces",2026-11-25,open
+A004,O003,partnership,biotech,seed,"Find a pharma partner for preclinical validation of a lead program",2026-11-28,open
+A005,O002,funding,robotics,seed,"Raise a seed round to build ten more inspection robots",2026-12-01,open

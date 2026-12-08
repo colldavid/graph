@@ -1,0 +1,12 @@
+offer_id,provider_id,category,sectors,stages,description
+F001,O040,manufacturing,manufacturing;industrial;water;robotics,seed;series_a,"Contract manufacturing and pilot production runs: precision machining, module assembly and small-batch production for field trials"
+F002,O041,testing,water;energy,seed;series_a,"Independent water quality and performance testing, with certification support"
+F003,O020,funding,water;climate;energy,seed;series_a,"Seed and Series A investment in water and climate hardware"
+F004,O021,funding,robotics;biotech;industrial,seed,"Seed investment in robotics and life-science platforms"
+F005,O022,funding,industrial;energy,series_b,"Growth equity for industrial and energy companies"
+F006,P004,manufacturing,manufacturing;water;industrial,,"Advice on scaling production, supplier selection and manufacturing cost"
+F007,P008,funding,robotics;biotech,seed;series_a,"Fundraising strategy and investor introductions"
+F008,P011,partnership,biotech;pharma,,"Pharma partnering strategy and business development"
+F009,O030,pilot,industrial;water,,"Field pilots of new water treatment and inspection technology at industrial sites"
+F010,O031,partnership,biotech;pharma,,"Research collaborations and licensing for preclinical assets"
+F011,O032,pilot,materials;chemicals,,"Pilot partnerships for new materials and coatings"

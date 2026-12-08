@@ -37,3 +37,30 @@ All data in this repository is **invented**. Real inputs go in `data/private/`, 
   contact take my request?"), so `ratings.csv` has a `kind` column: `would_introduce` (default, the brief's)
   or `would_respond`.
 - **Unknown author count** on a paper uses the lowest band score (0.2), to stay conservative.
+
+## 3. Graph, routes and the invented demo community
+
+- `src/deshgraph/graph.py`: directed graph, route search, routes into organisations, connector ranking,
+  reach table, GraphML export for Gephi. `src/deshgraph/learn.py`: each connector's track record.
+- `data/fixtures/demo/`: 20 invented people, 16 invented organisations (3 active startups, 1 acquired alumnus,
+  4 labs, 3 investors, 3 corporates, 2 service providers), 63 evidence rows, 7 ratings, 11 offers, 5 asks, a
+  6-row request log and one agent-supplied fit. Every proof ID contains `FIX`.
+- **Tests: 33 passing.** New: the brief's example route (Dana -> Sam -> Lee = 0.30), direction of ratings on
+  routes, hop limit, weight cap and floor, routes into organisations, responsiveness, connector-disjoint routes,
+  and a randomized check that pruning never loses a route an exhaustive search would find.
+
+### Decisions and deviations from the brief
+- **Direction bug fixed.** Edge `u -> v` means "u asks v"; its weight is v's willingness. The brief stored
+  "A rates B gladly" as A->B, which on a route would mean "A asks B". Ratings now land on the hop B -> A.
+  A test proves a 'no' from the connector breaks the route, while a 'no' the other way does not.
+- **Responsiveness, separate from tie strength.** Each connector gets a Beta estimate from the request log
+  (accepted vs declined). Route score = product of hop weights x connector factors. The factor is exactly 1.0
+  with no data, so routes equal the brief's plain product until the log says otherwise.
+- **Exact bounded search instead of `all_simple_paths`.** Depth-limited enumeration with an optimistic bound
+  for pruning. Same answers, no blow-up around well-connected people.
+- **Connector-disjoint top-k.** The brief's top 3 is usually one route plus detours through the same person.
+  Returned routes now share no connector, so they are real alternatives if someone says no.
+- **Organisation targets.** Startups want "someone at Fund X". Routes start from any current founder and end
+  at any current member of the target organisation.
+- **Connector ranking counts what the Center needs.** "Brokerage" sums the reach of routes a person carries
+  from active startups to target organisations. Weighted betweenness is reported alongside, as the brief asked.
