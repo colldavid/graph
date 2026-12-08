@@ -152,3 +152,27 @@ which is one more reason to collect ratings early.
 - **The optimizer silently returned the starting values on one seed.** The loss has kinks (strongest item per
   category), which stalled L-BFGS-B's line search on its first step. Calibration now uses Powell
   (derivative-free, bounded) and keeps a gradient polish only when it lowers the loss.
+
+## 7. Source importers (built and tested on invented files; not run on real data)
+
+- `sources/http.py`: cached HTTP client. Cache keys exclude API keys, so keys never reach disk or logs.
+  `DESHGRAPH_OFFLINE=1` forbids the network, which proves a rerun uses only the cache (Milestone 3 check).
+- `sources/openalex.py`: author search for the user to confirm an ID, cursor-paged works for saved IDs, author
+  lists to mentions and items. Papers with more than 25 authors are skipped entirely.
+- `sources/formd.py`: reads the SEC quarterly ZIPs (joins submission, issuer and related-person tables on
+  accession number; address columns are never read). Issuer matches go to `formd_matches.csv` for a yes/no;
+  only confirmed filings are recorded. `status` reports a confirmed filing or "none found" per startup
+  (Milestone 4's done-check). ZIPs are downloaded by hand, so no contact details live in code.
+- `sources/patentsview.py`: streams the three USPTO bulk tables in chunks (Milestone 5: never loads a whole
+  file). Narrows to patents with a saved inventor ID, a name-compatible inventor, or an assignee in `orgs.csv`.
+- `sources/linkedin.py`: detects the header row, drops emails and profile URLs as rows are read, keeps only
+  contacts who could be a known person or work at a target organisation, and writes a rating sheet asking the
+  volunteer about target-organisation contacts, plus a converter from the filled sheet to `ratings.csv`.
+- Column names for Form D and PatentsView are in one constant per module, and loading stops with the list of
+  columns it found if a release differs, rather than silently reading nothing.
+- **Tests: 82 passing.** New: one or two per source on invented files in the real formats.
+
+### Decision
+- **New people at a known organisation become members of it.** A LinkedIn contact at Fernhollow Capital is
+  only useful if routes into Fernhollow can end at them, so the resolver's new people get an affiliation (and
+  role) from the organisation named in their source record.

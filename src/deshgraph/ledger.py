@@ -16,7 +16,9 @@ from pathlib import Path
 from typing import Iterable
 
 from .match import Resolution, tombstone_keys
+from .names import org_key
 from .store import (
+    Affiliation,
     Decision,
     Item,
     Link,
@@ -73,21 +75,37 @@ def apply_resolution(data_dir: Path, res: Resolution, items: list[Item]) -> dict
     data_dir = Path(data_dir)
     people = read_table(data_dir, "people")
     known = {p.person_id for p in people}
+    mentions = {m.mention_key: m for m in read_table(data_dir, "mentions")}
+    org_by_key = {}
+    for o in read_table(data_dir, "orgs"):
+        for n in (o.name, *o.aliases):
+            org_by_key[org_key(n)] = o
+    affiliations = read_table(data_dir, "affiliations")
+    have_aff = {(a.person_id, a.org_id) for a in affiliations}
+    role_for_kind = {"investor": "investor", "corporate": "corporate", "provider": "provider"}
     for np in res.new_people:
         if np.person_id in known:
             continue
+        # A new person whose record names a known organisation is recorded as a current member,
+        # so routes into that organisation can end at them.
+        orgs = [org_by_key[org_key(n)] for k in np.mention_keys if k in mentions for n in mentions[k].orgs if org_key(n) in org_by_key]
+        role = next((role_for_kind[o.kind] for o in orgs if o.kind in role_for_kind), "other")
         people.append(
             Person(
                 person_id=np.person_id,
                 full_name=np.full_name,
-                role="other",
+                role=role,
                 openalex_ids=tuple(s for src, s in np.source_ids if src == "openalex"),
                 patentsview_ids=tuple(s for src, s in np.source_ids if src == "patentsview"),
                 is_seed=False,
             )
         )
+        for o in orgs:
+            if (np.person_id, o.org_id) not in have_aff:
+                affiliations.append(Affiliation(np.person_id, o.org_id, "member", "from " + np.mention_keys[0].split(":")[0]))
+                have_aff.add((np.person_id, o.org_id))
+    write_table(data_dir, "affiliations", affiliations)
     # A reviewed "yes" saves the source ID, so the next run matches automatically.
-    mentions = {m.mention_key: m for m in read_table(data_dir, "mentions")}
     by_id = {p.person_id: p for p in people}
     for key, how in res.how.items():
         m = mentions.get(key)
