@@ -9,9 +9,9 @@ O012,Cell Engineering Lab,lab,biotech,,active,,,,,University research lab: prote
 O013,Interfaces and Materials Lab,lab,materials,,active,,,,,University research lab: surfaces and coatings
 O020,Quillbrook Ventures,investor,water;climate;energy,seed;series_a,active,,,,,Early-stage climate and water hardware fund
 O021,Fernhollow Capital,investor,robotics;biotech;industrial,seed,active,,,,,Seed fund for robotics and life-science platforms
-O022,Ironbark Growth,investor,industrial;energy,series_b,active,,,,,Growth equity for industrial and energy companies
+O022,Ironbark Growth,investor,industrial;energy;water,series_b,active,,,,,Growth equity for industrial and energy companies
 O030,Arvelle Industrial,corporate,industrial;water,,active,,,,,Industrial water treatment and process equipment
 O031,Merrowind Pharma,corporate,biotech;pharma,,active,,,,,Mid-size pharmaceutical company
-O032,Halvane Chemicals,corporate,materials;chemicals,,active,,,,,Specialty chemicals and coatings
+O032,Halvane Chemicals,corporate,materials;chemicals;industrial,,active,,,,,Specialty chemicals and coatings
 O040,Kestrelworks Manufacturing,provider,manufacturing;industrial;water;robotics,,active,,,,,Contract manufacturer for small-batch hardware
 O041,Bramblegate Test Labs,provider,water;energy,,active,,,,,Independent testing and certification lab

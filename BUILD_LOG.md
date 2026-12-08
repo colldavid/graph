@@ -91,3 +91,29 @@ All data in this repository is **invented**. Real inputs go in `data/private/`, 
   Trade-off: someone with exactly the same name is also skipped by the growth rule until added by hand.
 - **Homonyms are kept apart even when they qualify.** A second "Lee Novak" who links to two seed people
   becomes a new person; they are never merged into the existing one without a reviewed "yes".
+
+## 5. Matching asks to resources, and monthly allocation
+
+- `src/deshgraph/rank.py`: for each ask, candidates come from the offers table (organisations and people)
+  plus any agent-supplied fit in `fit.csv`. **value = fit x reach.** The rule-based fit is transparent:
+  category (or a related one, at a penalty), share of the ask's sectors covered, stage, and word overlap,
+  with a plain-English rationale. Agent fit replaces the rule and is labeled with its source, so AI
+  inference is never presented as fact. Candidates with no route are listed separately, not hidden.
+- `src/deshgraph/allocate.py`: all open asks are matched together as an integer program
+  (`scipy.optimize.milp`): serve as many asks as possible first, then maximize total value, subject to each
+  connector's remaining monthly capacity (requests already logged this month count), a cap on introductions
+  into one organisation, and at most one introduction per candidate per ask. Up to 3 connector-disjoint
+  alternative routes per candidate let it move a request when the best connector is full. Two baselines are
+  reported alongside: first-come greedy (respects limits) and greedy without limits.
+- **Tests: 65 passing.** New: fit rules, agent fit overriding the rule, a startup never suggested to itself,
+  ranking order, unreachable candidates kept, a constructed case where first-come greedy leaves an ask
+  unserved and the optimizer serves both, organisation caps, direct requests using the person's capacity,
+  and the demo month respecting every limit while the no-limits baseline overloads someone.
+
+### Decisions
+- **A right-category offer in an unrelated sector is not a lead.** The first version suggested a pharma
+  company for a robotics pilot because "partnership" is related to "pilot". Rule-based candidates now need
+  a shared sector and a minimum fit (`fit.min_fit`, 0.45). Agent-supplied fit is not filtered: it carries
+  its own rationale.
+- **Demo fixture tweaks:** two invented organisations gained a sector so the gap report has realistic
+  unreachable candidates, and Sam's capacity is 2 a month, so the demo shows the allocator working.

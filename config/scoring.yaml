@@ -71,6 +71,7 @@ fit:
   stage: 0.15        # stage listed by the offer (half credit when the offer lists none)
   text: 0.15         # word overlap between descriptions
   related_penalty: 0.8
+  min_fit: 0.45      # rule-based candidates below this are not suggested (needs a shared sector too)
   related_categories:
     pilot: [partnership]
     partnership: [pilot]

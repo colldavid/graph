@@ -91,6 +91,7 @@ class FitCfg(BaseModel):
     stage: float = 0.15
     text: float = 0.15
     related_penalty: float = 0.8
+    min_fit: float = 0.45
     related_categories: dict[str, list[str]] = {}
 
 

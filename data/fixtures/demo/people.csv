@@ -2,7 +2,7 @@ person_id,full_name,aliases,role,openalex_ids,patentsview_ids,is_seed,monthly_ca
 P001,Dana Ortiz,D. Ortiz,founder,A-FIX-1001,,true,
 P002,Priya Natarajan,P. Natarajan,founder,A-FIX-1002,,true,
 P003,Marcus Bell,M. A. Bell;Marcus A. Bell,faculty,A-FIX-1003,I-FIX-2003,true,
-P004,Sam Reyes,Samuel Reyes,catalyst,,I-FIX-2004,true,4
+P004,Sam Reyes,Samuel Reyes,catalyst,,I-FIX-2004,true,2
 P005,Lena Fischer,,founder,A-FIX-1005,I-FIX-2005,true,
 P006,Tomás Alvarez,Tomas Alvarez,founder,,,true,
 P007,Grace Okafor,G. Okafor,faculty,A-FIX-1007,,true,
