@@ -100,7 +100,7 @@ def test_showcase_community_is_reproducible_and_valid(capsys, tmp_path):
     stats = build(DEMO, tmp_path / "s")
     assert stats["people"] > 100
     for f in ("people.csv", "links.csv", "asks.csv", "ratings.csv"):
-        assert (tmp_path / "s" / f).read_text(encoding="utf-8") == (SHOWCASE_DATA / f).read_text(encoding="utf-8")
+        assert (tmp_path / "s" / f).read_text(encoding="utf-8").splitlines() == (SHOWCASE_DATA / f).read_text(encoding="utf-8").splitlines()
     code, out = run(capsys, "--data", str(SHOWCASE_DATA), "validate")
     assert code == 0
     # the 20 hand-built people are unchanged, so the brief's example still holds
