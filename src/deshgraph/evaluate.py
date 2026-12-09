@@ -155,7 +155,7 @@ def evaluate_routes(w: World, cfg: Config, seed: int = 0) -> dict:
     ds = dataset_from(w)
     net = Network.build(ds, cfg)
     und = nx.Graph()
-    und.add_edges_from({l.pair for l in w.links})
+    und.add_edges_from(sorted({l.pair for l in w.links}))
     rng = random.Random(seed)
     eng, base, est = [], [], []
     for sid in sorted(oid for oid, o in ds.orgs.items() if o.kind == "startup" and o.status == "active"):
@@ -167,10 +167,10 @@ def evaluate_routes(w: World, cfg: Config, seed: int = 0) -> dict:
                 continue
             # baseline: a shortest route by hop count (ties broken at random)
             options = []
-            for s in srcs:
-                for t in members:
+            for s in sorted(srcs):
+                for t in sorted(members):
                     if s in und and t in und and nx.has_path(und, s, t):
-                        options.extend(nx.all_shortest_paths(und, s, t))
+                        options.extend(sorted(nx.all_shortest_paths(und, s, t)))
             if not options:
                 continue
             shortest = min(len(p) for p in options)

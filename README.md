@@ -19,8 +19,8 @@ python -m venv .venv
 pip install -e ".[dev]"
 
 deshgraph path P001 P014          # best introduction routes, with evidence
-deshgraph demo                    # writes out/demo/index.html: the one-page demo
-pytest                            # 90 tests
+deshgraph demo                    # writes out/demo/index.html (uses the larger invented community)
+pytest                            # 91 tests
 ```
 
 `deshgraph path P001 P014` on the demo community:
@@ -135,7 +135,7 @@ Everything up to here runs on invented data. These steps need real input:
 
 ## Development
 
-- `pytest` runs 90 tests: the handoff's scoring checks, property tests (weights stay in [0, 1], more evidence
+- `pytest` runs 91 tests: the handoff's scoring checks, property tests (weights stay in [0, 1], more evidence
   never lowers a weight), identity rules, importers on invented files, allocation, calibration, the simulated
   world, and a check that redacted output leaks no names.
 - `tests/scoring_test.yaml` is a frozen copy of the starting values; recalibrating the live config never breaks

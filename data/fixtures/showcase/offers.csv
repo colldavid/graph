@@ -1,0 +1,42 @@
+offer_id,provider_id,category,sectors,stages,description
+F001,O040,manufacturing,manufacturing;industrial;water;robotics,seed;series_a,"Contract manufacturing and pilot production runs: precision machining, module assembly and small-batch production for field trials"
+F002,O041,testing,water;energy,seed;series_a,"Independent water quality and performance testing, with certification support"
+F003,O020,funding,water;climate;energy,seed;series_a,Seed and Series A investment in water and climate hardware
+F004,O021,funding,robotics;biotech;industrial,seed,Seed investment in robotics and life-science platforms
+F005,O022,funding,industrial;energy;water,series_b,Growth equity for industrial and energy companies
+F006,P004,manufacturing,manufacturing;water;industrial,,"Advice on scaling production, supplier selection and manufacturing cost"
+F007,P008,funding,robotics;biotech,seed;series_a,Fundraising strategy and investor introductions
+F008,P011,partnership,biotech;pharma,,Pharma partnering strategy and business development
+F009,O030,pilot,industrial;water,,Field pilots of new water treatment and inspection technology at industrial sites
+F010,O031,partnership,biotech;pharma,,Research collaborations and licensing for preclinical assets
+F011,O032,pilot,materials;chemicals;industrial,,Pilot partnerships for new materials and coatings
+F012,O107,funding,energy;climate,seed;series_a,Investment in energy and climate companies
+F013,O108,funding,agriculture;climate,seed,Investment in agriculture and climate companies
+F014,O109,funding,medtech;biotech,seed;series_a,Investment in medtech and biotech companies
+F015,O110,funding,materials;photonics;industrial,seed,Investment in materials and photonics and industrial companies
+F016,O111,funding,robotics;photonics,series_a,Investment in robotics and photonics companies
+F017,O112,funding,energy;materials;climate,series_a;series_b,Investment in energy and materials and climate companies
+F018,O113,pilot,robotics;industrial,,Pilots of autonomy and inspection systems in logistics sites
+F019,O114,pilot,energy;climate,,Grid-scale storage and capture demonstration sites
+F020,O115,partnership,medtech;biotech,,Co-development and licensing of implant technologies
+F021,O116,pilot,agriculture,,Field trials of sensing and soil technologies
+F022,O117,partnership,photonics;materials,,Foundry access and joint development for photonic chips
+F023,O118,pilot,water;energy;climate,,Utility-scale pilots for water and carbon technologies
+F024,O119,partnership,materials;industrial,,Joint development of coatings and polymers
+F025,O120,manufacturing,photonics;robotics;medtech,seed;series_a,Rapid prototyping and small-batch builds of instruments and devices
+F026,O121,testing,medtech;biotech,seed;series_a,"Regulatory strategy, device testing and submissions"
+F027,O122,manufacturing,materials;energy;industrial,seed;series_a,"Pilot-scale production of coatings, cells and modules"
+F028,O123,testing,agriculture;climate,seed;series_a,Independent field validation and soil testing
+F029,P098,funding,robotics;photonics,,Advice and introductions from an experienced operator
+F030,P099,manufacturing,materials;photonics;industrial,,Advice and introductions from an experienced operator
+F031,P100,manufacturing,materials;photonics;industrial,,Advice and introductions from an experienced operator
+F032,P101,funding,materials;energy;industrial,,Advice and introductions from an experienced operator
+F033,P102,manufacturing,energy;climate,,Advice and introductions from an experienced operator
+F034,P103,partnership,energy;climate,,Advice and introductions from an experienced operator
+F035,P104,pilot,robotics;industrial,,Advice and introductions from an experienced operator
+F036,P105,funding,medtech;biotech,,Advice and introductions from an experienced operator
+F037,P106,pilot,robotics;industrial,,Advice and introductions from an experienced operator
+F038,P107,partnership,agriculture,,Advice and introductions from an experienced operator
+F039,P108,manufacturing,agriculture;climate,,Advice and introductions from an experienced operator
+F040,P109,partnership,agriculture,,Advice and introductions from an experienced operator
+F041,P110,funding,agriculture;climate,,Advice and introductions from an experienced operator

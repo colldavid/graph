@@ -35,7 +35,11 @@ def test_validate_passes_on_demo(capsys):
 
 
 def test_redaction_hides_every_name(capsys, tmp_path, demo):
-    names = [p.full_name for p in demo.people.values()] + [o.name for o in demo.orgs.values()]
+    from deshgraph.cli import SHOWCASE_DATA
+    from deshgraph.store import load_dataset
+
+    show = load_dataset(SHOWCASE_DATA)  # the demo page uses the larger community
+    names = [p.full_name for p in show.people.values()] + [o.name for o in show.orgs.values()]
     outputs = []
     for argv in (["path", "P009", "P015"], ["match"], ["plan", "--month", "2026-12"], ["connectors"], ["gaps"], ["why", "P004", "P016"]):
         outputs.append(run(capsys, "--redact", *argv)[1])
@@ -53,9 +57,10 @@ def test_demo_builds_every_artifact(capsys, tmp_path):
     main(["--config", "tests/scoring_test.yaml", "demo", "--out", str(tmp_path / "d"), "--no-validation", "--month", "2026-12"])
     out = capsys.readouterr().out
     assert (tmp_path / "d" / "index.html").exists() and (tmp_path / "d" / "network.graphml").exists()
-    assert len(list((tmp_path / "d" / "briefs").glob("*.html"))) == 5
+    assert len(list((tmp_path / "d" / "briefs").glob("*.html"))) == 19
     page = (tmp_path / "d" / "index.html").read_text(encoding="utf-8")
-    assert "Invented data" in page and "nothing is sent automatically" in page
+    assert "invented" in page and "nothing is ever sent automatically" in page
+    assert "The startup gives" in page and "The engine finds" in page
 
 
 def test_writing_commands_refuse_the_committed_fixtures(capsys):
@@ -85,3 +90,20 @@ def test_calibrate_plan_and_fit(capsys, tmp_path):
     # so the safeguard refuses to recommend it, and scoring.yaml is untouched.
     assert "Not recommended" in out and "AUC" in out
     assert (d / "scoring.proposed.yaml").exists()
+
+
+def test_showcase_community_is_reproducible_and_valid(capsys, tmp_path):
+    from deshgraph.cli import SHOWCASE_DATA
+    from deshgraph.showcase import build
+    from deshgraph.store import load_dataset
+
+    stats = build(DEMO, tmp_path / "s")
+    assert stats["people"] > 100
+    for f in ("people.csv", "links.csv", "asks.csv", "ratings.csv"):
+        assert (tmp_path / "s" / f).read_text(encoding="utf-8") == (SHOWCASE_DATA / f).read_text(encoding="utf-8")
+    code, out = run(capsys, "--data", str(SHOWCASE_DATA), "validate")
+    assert code == 0
+    # the 20 hand-built people are unchanged, so the brief's example still holds
+    _, out = run(capsys, "--data", str(SHOWCASE_DATA), "path", "P001", "P014")
+    assert "estimate 0.30" in out
+    assert set(load_dataset(DEMO).people) <= set(load_dataset(SHOWCASE_DATA).people)

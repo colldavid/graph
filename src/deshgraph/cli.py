@@ -16,6 +16,7 @@ from .config import DEFAULT_CONFIG, REPO_ROOT, load_config
 from .store import load_dataset
 
 DEMO_DATA = REPO_ROOT / "data" / "fixtures" / "demo"
+SHOWCASE_DATA = REPO_ROOT / "data" / "fixtures" / "showcase"
 
 
 def _data_dir(args) -> Path:
@@ -191,7 +192,7 @@ def cmd_gaps(args):
 
 
 def cmd_brief(args):
-    from .report import brief_html
+    from .site import brief_html
 
     net = _net(args)
     aid = _id(net, args.ask)
@@ -204,8 +205,10 @@ def cmd_brief(args):
 def cmd_demo(args):
     from .allocate import monthly_plan
     from .graph import export_graphml
-    from .report import brief_html, summary_html
+    from .site import brief_html, summary_html
 
+    if not args.data and not os.environ.get("DESHGRAPH_DATA") and SHOWCASE_DATA.exists():
+        args.data = str(SHOWCASE_DATA)  # the larger invented community
     net = _net(args)
     out = Path(args.out)
     (out / "briefs").mkdir(parents=True, exist_ok=True)
@@ -223,6 +226,12 @@ def cmd_demo(args):
     (out / "index.html").write_text(summary_html(net, monthly_plan(net, month), validation, args.redact, links), encoding="utf-8")
     export_graphml(net, out / "network.graphml", redact=args.redact)
     print(f"Wrote {out / 'index.html'}, {len(links)} briefs, and network.graphml (open in Gephi)")
+
+
+def cmd_showcase(args):
+    from .showcase import build
+
+    print(build(DEMO_DATA, SHOWCASE_DATA, seed=args.seed), f"-> {SHOWCASE_DATA}")
 
 
 def cmd_export(args):
@@ -451,6 +460,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out", default="out/demo")
     sp.add_argument("--month")
     sp.add_argument("--no-validation", action="store_true", help="skip the simulated-world check")
+    sp = add("showcase", cmd_showcase, "rebuild the larger invented community used by the demo page")
+    sp.add_argument("--seed", type=int, default=11)
     sp = add("export", cmd_export, "GraphML export for Gephi")
     sp.add_argument("--out", default="out/network.graphml")
     sp = add("resolve", cmd_resolve, "match source mentions to people (preview unless --write)")

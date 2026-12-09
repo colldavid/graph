@@ -1,0 +1,25 @@
+request_id,date,ask_id,connector_id,target_id,status,note
+R001,2026-06-10,,P008,P013,declined,Busy quarter
+R002,2026-07-02,,P008,P012,declined,
+R003,2026-08-15,,P008,P013,accepted,Introduction made
+R004,2026-09-03,,P011,P015,accepted,Meeting held
+R005,2026-10-12,,P011,P013,accepted,
+R006,2026-12-02,A003,P004,P014,asked,Waiting for reply
+R100,2026-10-22,,P109,,accepted,
+R101,2026-10-14,,P100,,accepted,
+R102,2026-04-16,,P106,,accepted,
+R103,2026-08-21,,P102,,met,
+R104,2026-06-02,,P100,,met,
+R105,2026-11-26,,P110,,declined,
+R106,2026-07-06,,P098,,accepted,
+R107,2026-07-20,,P103,,accepted,
+R108,2026-07-15,,P109,,declined,
+R109,2026-10-06,,P100,,met,
+R110,2026-11-28,,P110,,no_response,
+R111,2026-10-11,,P102,,declined,
+R112,2026-05-16,,P108,,declined,
+R113,2026-07-05,,P101,,accepted,
+R114,2026-08-26,,P110,,met,
+R115,2026-07-01,,P098,,met,
+R116,2026-11-26,,P105,,met,
+R117,2026-06-14,,P101,,met,

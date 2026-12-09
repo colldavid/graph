@@ -1,0 +1,51 @@
+org_id,name,kind,sectors,stage,status,founded_year,ended_year,state,aliases,description
+O001,Halden Membranes,startup,water;materials,seed,active,2023,,MA,Halden Membranes Inc.,Ceramic membranes for industrial water reuse
+O002,Corvid Robotics,startup,robotics;industrial,seed,active,2021,,MA,Corvid Robotics Inc.,Inspection robots for confined industrial spaces
+O003,Lumenfold Bio,startup,biotech,seed,active,2022,,MA,Lumenfold Biosciences Inc.,Protein-folding platform for hard-to-drug targets
+O004,Tessellate Energy,startup,energy,,acquired,2012,2018,MA,,Grid storage materials (acquired 2018)
+O010,Separations Lab,lab,water;materials,,active,,,,,University research lab: membranes and separations
+O011,Field Robotics Lab,lab,robotics,,active,,,,,University research lab: field robotics
+O012,Cell Engineering Lab,lab,biotech,,active,,,,,University research lab: protein engineering
+O013,Interfaces and Materials Lab,lab,materials,,active,,,,,University research lab: surfaces and coatings
+O020,Quillbrook Ventures,investor,water;climate;energy,seed;series_a,active,,,,,Early-stage climate and water hardware fund
+O021,Fernhollow Capital,investor,robotics;biotech;industrial,seed,active,,,,,Seed fund for robotics and life-science platforms
+O022,Ironbark Growth,investor,industrial;energy;water,series_b,active,,,,,Growth equity for industrial and energy companies
+O030,Arvelle Industrial,corporate,industrial;water,,active,,,,,Industrial water treatment and process equipment
+O031,Merrowind Pharma,corporate,biotech;pharma,,active,,,,,Mid-size pharmaceutical company
+O032,Halvane Chemicals,corporate,materials;chemicals;industrial,,active,,,,,Specialty chemicals and coatings
+O040,Kestrelworks Manufacturing,provider,manufacturing;industrial;water;robotics,,active,,,,,Contract manufacturer for small-batch hardware
+O041,Bramblegate Test Labs,provider,water;energy,,active,,,,,Independent testing and certification lab
+O100,Photonics and Sensing Lab,lab,photonics,,active,,,,,University research lab
+O101,Soft Matter Lab,lab,materials,,active,,,,,University research lab
+O102,Energy Storage Lab,lab,energy,,active,,,,,University research lab
+O103,Biointerfaces Lab,lab,medtech,,active,,,,,University research lab
+O104,Autonomy Lab,lab,robotics,,active,,,,,University research lab
+O105,Crop Systems Lab,lab,agriculture,,active,,,,,University research lab
+O106,Carbon Chemistry Lab,lab,climate,,active,,,,,University research lab
+O107,Saltmarsh Ventures,investor,energy;climate,seed;series_a,active,,,,,Venture fund
+O108,Longtable Capital,investor,agriculture;climate,seed,active,,,,,Venture fund
+O109,Ardent Row Partners,investor,medtech;biotech,seed;series_a,active,,,,,Venture fund
+O110,Kiln Street Ventures,investor,materials;photonics;industrial,seed,active,,,,,Venture fund
+O111,Wexcombe Capital,investor,robotics;photonics,series_a,active,,,,,Venture fund
+O112,Third Meridian,investor,energy;materials;climate,series_a;series_b,active,,,,,Venture fund
+O113,Orrin Dynamics,corporate,robotics;industrial,,active,,,,,Pilots of autonomy and inspection systems in logistics sites
+O114,Castellane Energy,corporate,energy;climate,,active,,,,,Grid-scale storage and capture demonstration sites
+O115,Thornbury Medical,corporate,medtech;biotech,,active,,,,,Co-development and licensing of implant technologies
+O116,Vantry Agriscience,corporate,agriculture,,active,,,,,Field trials of sensing and soil technologies
+O117,Pallas Semiconductor,corporate,photonics;materials,,active,,,,,Foundry access and joint development for photonic chips
+O118,Greywether Utilities,corporate,water;energy;climate,,active,,,,,Utility-scale pilots for water and carbon technologies
+O119,Solenne Materials,corporate,materials;industrial,,active,,,,,Joint development of coatings and polymers
+O120,Fernside Prototyping,provider,photonics;robotics;medtech,,active,,,,,Rapid prototyping and small-batch builds of instruments and devices
+O121,Quorum Regulatory Partners,provider,medtech;biotech,,active,,,,,"Regulatory strategy, device testing and submissions"
+O122,Lathe and Loom Manufacturing,provider,materials;energy;industrial,,active,,,,,"Pilot-scale production of coatings, cells and modules"
+O123,Meadowgate Field Labs,provider,agriculture;climate,,active,,,,,Independent field validation and soil testing
+O124,Tidewrack Energy,startup,energy,seed,active,2023,,MA,,Long-duration storage from abundant salts
+O125,Pellucid Sensing,startup,photonics,seed,active,2019,,MA,,Chip-scale spectrometers for process lines
+O126,Marrowline Medical,startup,medtech,seed,active,2024,,MA,,Bone-healing implant coatings
+O127,Graftwell Ag,startup,agriculture,seed,active,2025,,MA,,Root-zone sensors for specialty crops
+O128,Stillwater Carbon,startup,climate,seed,active,2021,,MA,,Low-energy carbon capture sorbents
+O129,Ossian Photonics,startup,photonics,seed,active,2019,,MA,,Tunable lasers for gas sensing
+O130,Brindle Autonomy,startup,robotics,seed,active,2019,,MA,,Autonomy kits for warehouse vehicles
+O131,Loamworks,startup,agriculture,seed,active,2023,,MA,,Soil carbon measurement at field scale
+O132,Cinderpath Materials,startup,materials,seed,active,2025,,MA,,Self-healing polymer coatings
+O133,Hollowreed Bio,startup,biotech,seed,active,2024,,MA,,Cell-free enzyme manufacturing

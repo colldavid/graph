@@ -1,0 +1,20 @@
+ask_id,startup_id,category,sectors,stage,description,date,status
+A001,O001,manufacturing,water;materials,seed,Produce 200 membrane modules for customer field trials by Q2: need a manufacturer for small-batch module assembly,2026-11-20,open
+A002,O001,funding,water;climate,seed,Raise a seed extension to fund a pilot production line,2026-11-20,open
+A003,O002,pilot,robotics;industrial,seed,Find an industrial site to pilot inspection robots in confined spaces,2026-11-25,open
+A004,O003,partnership,biotech,seed,Find a pharma partner for preclinical validation of a lead program,2026-11-28,open
+A005,O002,funding,robotics,seed,Raise a seed round to build ten more inspection robots,2026-12-01,open
+A006,O124,testing,energy,seed,Get independent testing to back up performance claims (long-duration storage from abundant salts),2026-11-15,open
+A007,O125,pilot,photonics,seed,Find a site to pilot the technology with a real operator (chip-scale spectrometers for process lines),2026-11-18,open
+A008,O126,testing,medtech,seed,Get independent testing to back up performance claims (bone-healing implant coatings),2026-11-30,open
+A009,O126,funding,medtech,seed,Raise a seed round to reach the next technical milestone (bone-healing implant coatings),2026-11-24,open
+A010,O127,manufacturing,agriculture,seed,Find a partner to build the first small production batch (root-zone sensors for specialty crops),2026-11-25,open
+A011,O127,testing,agriculture,seed,Get independent testing to back up performance claims (root-zone sensors for specialty crops),2026-11-30,open
+A012,O128,manufacturing,climate,seed,Find a partner to build the first small production batch (low-energy carbon capture sorbents),2026-11-11,open
+A013,O128,pilot,climate,seed,Find a site to pilot the technology with a real operator (low-energy carbon capture sorbents),2026-11-26,open
+A014,O129,pilot,photonics,seed,Find a site to pilot the technology with a real operator (tunable lasers for gas sensing),2026-11-25,open
+A015,O130,funding,robotics,seed,Raise a seed round to reach the next technical milestone (autonomy kits for warehouse vehicles),2026-11-17,open
+A016,O131,pilot,agriculture,seed,Find a site to pilot the technology with a real operator (soil carbon measurement at field scale),2026-11-19,open
+A017,O131,manufacturing,agriculture,seed,Find a partner to build the first small production batch (soil carbon measurement at field scale),2026-11-27,open
+A018,O132,pilot,materials,seed,Find a site to pilot the technology with a real operator (self-healing polymer coatings),2026-11-21,open
+A019,O133,pilot,biotech,seed,Find a site to pilot the technology with a real operator (cell-free enzyme manufacturing),2026-11-12,open

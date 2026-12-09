@@ -221,3 +221,31 @@ which is one more reason to collect ratings early.
 Everything that can be built without real input is built and tested (90 tests). The next steps need people:
 the pilot's starting list, approval for internal records and LinkedIn exports, about 30 ratings, and a log of
 real introductions. See "From the demo to real data" in the README.
+
+## 10. Larger community and a redesigned demo site
+
+- `src/deshgraph/showcase.py` + `data/fixtures/showcase/`: a deterministic generator that keeps the 20 hand-built
+  people as the core and grows an invented community around them: **126 people, 50 organisations, 433 evidence
+  rows, 19 asks, 53 ratings** (7 more labs, 10 more startups, 13 more Catalysts, 6 funds, 7 corporates, 4 service
+  providers). `deshgraph showcase` rebuilds it; `deshgraph demo` uses it by default. The brief's example route
+  (Dana -> Sam -> Lee, 0.30) is unchanged in it.
+- `src/deshgraph/site.py` replaces the old HTML in `report.py` (which now holds only text output and shared
+  wording). The page is black, single-file, no external assets:
+  - **Hero:** the community's own graph drawn as a constellation on a canvas; the example introduction routes
+    light up in turn; hover any point for the person. Respects reduced-motion.
+  - **Examples restructured around one rule:** left = what the startup gives (one sentence); middle and right =
+    what the engine adds (who can help and why, then the warm route as a chain of people, each hop with its
+    strength, a plain-language reason and the source record). Draft note and backup routes are tucked below.
+    One example at a time, switched by tabs.
+  - Reach as a two-column bar list, fairness as "without / with" plus per-connector request pips, validation as
+    four headline tiles, and what the real pilot needs.
+- With 19 asks the allocator now matters visibly: taking each startup's best route would put 6 people over their
+  monthly limit; the plan serves 16 of 19 asks with nobody over.
+- **Tests: 91 passing.** New: the showcase rebuilds byte-identically, validates, and keeps the core 20. The
+  redaction test now checks the larger community's names.
+
+### Fixes found by rendering and looking
+- People with no links were flung to the edge of the layout, squashing the real network into a small blob. The
+  main connected network is now laid out on its own; unlinked people are faint background stars.
+- The shortest-route baseline in the validation depended on set ordering, so its number moved between runs. It
+  is sorted now (engine routes: +24% true success over the shortest route on seed 7).

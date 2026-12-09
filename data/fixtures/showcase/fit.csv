@@ -1,0 +1,2 @@
+ask_id,candidate_id,fit,rationale,source
+A003,O030,0.85,"Arvelle runs industrial water plants with confined tanks that need regular inspection; robots match a stated maintenance cost problem. AI inference, not yet confirmed with either side.",agent
