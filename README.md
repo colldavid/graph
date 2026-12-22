@@ -20,7 +20,7 @@ pip install -e ".[dev]"
 
 deshgraph path P001 P014          # best introduction routes, with evidence
 deshgraph demo                    # writes out/demo/index.html (uses the larger invented community)
-pytest                            # 91 tests
+pytest                            # 100 tests
 ```
 
 `deshgraph path P001 P014` on the demo community:
@@ -43,6 +43,7 @@ Dana Ortiz --> Lee Novak (target)                    estimate 0.30
 | Which target organisations can the community not reach? | `deshgraph gaps` |
 | Why does the graph think two people know each other? | `deshgraph why A B` |
 | A brief for one ask, or the full demo page | `deshgraph brief A001`, `deshgraph demo` |
+| A funding brief for one company, with every entry sourced and dated | `deshgraph funding brief.yaml` |
 | Export for Gephi | `deshgraph export` |
 
 Add `--redact` to any command to show IDs instead of names (safe to share or paste into a chat).
@@ -135,7 +136,7 @@ Everything up to here runs on invented data. These steps need real input:
 
 ## Development
 
-- `pytest` runs 91 tests: the handoff's scoring checks, property tests (weights stay in [0, 1], more evidence
+- `pytest` runs 100 tests: the handoff's scoring checks, property tests (weights stay in [0, 1], more evidence
   never lowers a weight), identity rules, importers on invented files, allocation, calibration, the simulated
   world, and a check that redacted output leaks no names.
 - `tests/scoring_test.yaml` is a frozen copy of the starting values; recalibrating the live config never breaks

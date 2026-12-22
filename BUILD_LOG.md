@@ -249,3 +249,24 @@ real introductions. See "From the demo to real data" in the README.
   main connected network is now laid out on its own; unlinked people are faint background stars.
 - The shortest-route baseline in the validation depended on set ordering, so its number moved between runs. It
   is sorted now (engine routes: +24% true success over the shortest route on seed 7).
+
+## 11. Funding briefs: the output stage of the agent, with its rules in code
+
+The pilot's first deliverable is a funding brief per company. The research is done upstream (in a session for
+now, by the agent later); this is the gate every brief passes through before anyone reads it.
+
+- `src/deshgraph/funding.py` + `deshgraph funding FILE.yaml`: one YAML file per company renders to a printable
+  HTML page and a PDF (through a local Edge or Chrome; no new dependency). Sections: in short, what we
+  understood (each fact tagged with where it came from, plus questions to confirm), working backward from the
+  company's dates, numbered suggestions, looked at and left out, how to respond.
+- **Rules enforced by the loader, not by good intentions:**
+  - every suggestion needs at least one source link and the date it was checked;
+  - anything marked `unverified` is refused (check it, or move it to "left out");
+  - anything matching the company's `already_known` list is refused, so a brief cannot suggest an investor the
+    company is already talking to (names are compared without "Ventures", "Capital", "Partners" and the like).
+- Every suggestion carries three boxes (N new and useful, K already knew, X not a fit). That is the pilot's
+  success measure, collected per suggestion.
+- `data/fixtures/funding/example_brief.yaml` is an invented company with invented funders (all links point at
+  example.org). Real briefs live in `data/private/cases/`, which git ignores.
+- **Tests: 100 passing.** New: the example renders; unverified, unsourced, undated and already-known entries
+  are each refused; the command reports a refusal.

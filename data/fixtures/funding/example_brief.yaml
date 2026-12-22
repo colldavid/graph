@@ -1,0 +1,95 @@
+# An INVENTED example. The company, funders, programs, dates and links are all made up
+# (every link points at example.org). It exists to show the format and to test the renderer.
+company: Northlight Sensors (invented example)
+prepared: 2026-12-01
+prepared_by: Funding agent pilot
+stage: Invented example
+in_short:
+  - The first close is needed before any grant applied for today could pay out, so grants are matched to the second close.
+  - The test rig does not need equity. An equipment lease covers it and keeps about a fifth of the round for hiring.
+  - Two of the five suggestions are only partly checked. They are marked, with what is still missing.
+understood:
+  - {text: "Makes a fiber-optic strain sensor for wind-turbine blades; two paid pilots running.", source: "deck p.3"}
+  - {text: "Next milestone: a 12-month field trial on 40 turbines, starting June 2027.", source: "email"}
+  - {text: "Raising $3M: $1M by March 2027, $2M after the first trial data.", source: "deck p.9"}
+  - {text: "Already talking to three seed funds and has applied to one state grant.", source: "email"}
+questions:
+  - Is the company majority US-owned? Several grant programs require it.
+  - Does the $1M include the test rig, or is that budgeted separately?
+timeline:
+  - {when: "Mar 2027", need: "First $1M closed; rig ordered (14-week lead time).", implication: "Too soon for grants. Investors and lease financing only."}
+  - {when: "Jun 2027", need: "Field trial starts on 40 turbines.", implication: "Trial insurance and site agreements signed by May."}
+  - {when: "H2 2027", need: "First trial data; second $2M.", implication: "A grant applied for by February could land here."}
+groups:
+  - title: Investors who could lead the first close
+    intro: None of these appear in the list you sent us.
+    items:
+      - name: Harbor Row Climate Seed
+        kind: Venture fund
+        fit: Leads $1-3M seed rounds in industrial sensing; has backed two companies before their first field trial.
+        found: "Led a $2.4M seed in an invented grid-sensor company in May 2026, before that company had field data."
+        timing: Rolling. Their site says first calls are booked within two weeks.
+        next_step: Use the pitch form on their site and mention the two paid pilots.
+        caution: Their last three deals were all in the EU.
+        sources:
+          - {label: Fund site, url: "https://example.org/harbor-row"}
+          - {label: Deal announcement, url: "https://example.org/news/grid-sensor-seed"}
+        checked: 2026-12-01
+        status: checked
+      - name: Tidewater Angels Energy Syndicate
+        kind: Angel group
+        fit: Runs a lead-syndicate process for rounds under $1.5M, which matches the first close.
+        timing: "Next screening day: January 20, 2027. Applications close January 6."
+        next_step: Apply through the group's portal before January 6.
+        caution: We could not confirm the largest check the syndicate has written.
+        sources:
+          - {label: Screening calendar, url: "https://example.org/tidewater/calendar"}
+        checked: 2026-12-01
+        status: partly
+  - title: Funding that is not equity
+    items:
+      - name: Equipment lease for the test rig
+        kind: Equipment financing
+        fit: The rig is a standard, resaleable asset, which is what lessors want. It is about a fifth of the first close.
+        found: "The lessor's page lists 36-month leases for lab and test equipment for companies with under two years of revenue."
+        timing: Approval in about three weeks, so apply in January to order in March.
+        next_step: Request a quote with the rig supplier's invoice.
+        caution: A personal guarantee may be asked for at this stage.
+        sources:
+          - {label: Lessor terms, url: "https://example.org/lease/terms"}
+        checked: 2026-12-01
+        status: checked
+      - name: State Clean Energy Demonstration Grant
+        kind: Grant
+        fit: Pays up to half the cost of a first field demonstration in the state.
+        found: "Round 4 opens January 15, 2027 and closes February 26; awards are announced in June."
+        timing: Too late for the first close. Fits the second.
+        next_step: Register on the grant portal now; registration takes about ten days.
+        caution: Needs a signed host-site letter with the application.
+        sources:
+          - {label: Program page, url: "https://example.org/state/demo-grant"}
+        checked: 2026-12-01
+        status: checked
+      - name: Turbine-maker pilot credits
+        kind: Strategic
+        fit: One turbine maker offers engineering time and blade access to sensor start-ups, which would cut trial cost.
+        timing: Annual call; the page does not give the 2027 date.
+        next_step: Ask for the 2027 call date through the contact form on the program page.
+        caution: The page is from 2025, so the program may have changed.
+        sources:
+          - {label: Program page, url: "https://example.org/oem/pilot-credits"}
+        checked: 2026-12-01
+        status: partly
+left_out:
+  - {name: Federal small-business research grants, reason: "you ruled these out"}
+  - {name: Bluewater Capital, reason: "already in your list"}
+  - {name: Meridian Infrastructure Partners, reason: "minimum check is above your whole round"}
+  - {name: Coastal Innovation Prize, reason: "closed for 2026; no 2027 date published"}
+already_known:
+  - Bluewater Capital
+  - Ridgeline Seed
+  - First Light Ventures
+method:
+  - This brief was researched with AI assistance and reviewed by a person. Each entry was checked against the linked page on the date shown.
+  - Entries marked "Partly checked" have at least one fact we could not confirm; the Watch out line says which.
+  - Nobody was contacted on your behalf. This is research to react to, not investment or legal advice.

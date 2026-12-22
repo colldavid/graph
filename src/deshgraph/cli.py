@@ -389,6 +389,20 @@ def cmd_patents(args):
     print({**stats, **add_source_records(path, mentions, items)})
 
 
+def cmd_funding(args):
+    from .funding import build
+
+    try:
+        r = build(args.file, args.out, pdf=not args.no_pdf)
+    except ValueError as e:  # a rule was broken: unverified entry, no source, or already known to the company
+        sys.exit(f"Brief refused: {e}")
+    print(f"Wrote {r['html']} ({r['items']} suggestions, {r['partly']} only partly checked)")
+    if r["pdf"]:
+        print(f"Wrote {r['pdf']}")
+    elif not args.no_pdf:
+        print("No Edge or Chrome found, so no PDF: open the HTML file and print it to PDF.")
+
+
 def cmd_linkedin(args):
     from .ledger import add_source_records
     from .match import resolve
@@ -496,6 +510,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--assignees", required=True)
     sp.add_argument("--patents", required=True)
     sp.add_argument("--allow-fixtures", action="store_true")
+    sp = add("funding", cmd_funding, "render a funding brief (YAML) to HTML and PDF, enforcing the source rules")
+    sp.add_argument("file")
+    sp.add_argument("--out")
+    sp.add_argument("--no-pdf", action="store_true")
     sp = add("linkedin", cmd_linkedin, "LinkedIn: import FILE --owner P | ratings SHEET")
     sp.add_argument("action", choices=["import", "ratings"])
     sp.add_argument("file")
