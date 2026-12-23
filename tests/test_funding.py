@@ -29,6 +29,14 @@ def test_example_renders_with_every_entry_numbered_and_sourced():
         assert it.name in page and it.sources[0].url in page
     assert "Partly checked" in page and "checked Dec. 1, 2026" in page
     assert "new and useful" in page and "Looked at and left out" in page
+    # the comparables table and the timeline's sources are rendered, with our inference labelled as ours
+    assert "Gridline Sensing" in page and "Our reading:" in page and "Sources for this table" in page
+
+
+def test_a_comparable_without_a_source_is_refused(tmp_path):
+    p = variant(tmp_path, lambda r: r["comparables"]["rows"][0].update(sources=[]))
+    with pytest.raises(ValueError):
+        load_brief(p)
 
 
 def test_unverified_entries_are_refused(tmp_path):

@@ -20,6 +20,23 @@ timeline:
   - {when: "Mar 2027", need: "First $1M closed; rig ordered (14-week lead time).", implication: "Too soon for grants. Investors and lease financing only."}
   - {when: "Jun 2027", need: "Field trial starts on 40 turbines.", implication: "Trial insurance and site agreements signed by May."}
   - {when: "H2 2027", need: "First trial data; second $2M.", implication: "A grant applied for by February could land here."}
+timeline_sources:
+  - {label: State grant calendar, url: "https://example.org/state/demo-grant"}
+comparables:
+  title: What comparable companies raised
+  intro: "Invented companies, to show the table."
+  rows:
+    - company: Gridline Sensing
+      round: "$2.4M seed, May 2026"
+      lead: Harbor Row Climate Seed
+      story: "Two paid pilots, no field data yet"
+      sources: [{label: Announcement, url: "https://example.org/news/grid-sensor-seed"}]
+    - company: Bladewatch
+      round: "$6M Series A, Jan 2026"
+      lead: Meridian Infrastructure Partners
+      story: "A full year of field data on 300 turbines"
+      sources: [{label: Announcement, url: "https://example.org/news/bladewatch-a"}]
+  reading: "Seed rounds of this size closed on paid pilots alone; the larger round needed a year of field data."
 groups:
   - title: Investors who could lead the first close
     intro: None of these appear in the list you sent us.

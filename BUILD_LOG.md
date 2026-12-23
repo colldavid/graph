@@ -268,5 +268,8 @@ now, by the agent later); this is the gate every brief passes through before any
   success measure, collected per suggestion.
 - `data/fixtures/funding/example_brief.yaml` is an invented company with invented funders (all links point at
   example.org). Real briefs live in `data/private/cases/`, which git ignores.
-- **Tests: 100 passing.** New: the example renders; unverified, unsourced, undated and already-known entries
-  are each refused; the command reports a refusal.
+- Added after the first two real briefs: an optional table of comparable companies (every row sourced, with our
+  own inference printed under it and labelled as ours), source links under the timeline, and a tighter print
+  layout that keeps each table and each heading with what follows it.
+- **Tests: 101 passing.** New: the example renders; unverified, unsourced, undated and already-known entries
+  are each refused; a comparable without a source is refused; the command reports a refusal.

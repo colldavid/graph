@@ -69,6 +69,21 @@ class Group(BaseModel):
     items: list[Item]
 
 
+class Comparable(BaseModel):
+    company: str
+    round: str
+    lead: str = ""
+    story: str = ""
+    sources: list[Source] = Field(min_length=1)
+
+
+class Comparables(BaseModel):
+    title: str = "What comparable companies raised"
+    intro: str = ""
+    rows: list[Comparable] = Field(min_length=1)
+    reading: str = ""  # our inference from the table, labelled as such
+
+
 class LeftOut(BaseModel):
     name: str
     reason: str
@@ -83,6 +98,8 @@ class Brief(BaseModel):
     understood: list[Fact] = []
     questions: list[str] = []
     timeline: list[TimelineRow] = []
+    timeline_sources: list[Source] = []
+    comparables: Comparables | None = None
     groups: list[Group]
     left_out: list[LeftOut] = []
     already_known: list[str] = []
@@ -127,18 +144,18 @@ def load_brief(path: str | Path) -> Brief:
 # rendering
 
 CSS = """
-@page { size: Letter; margin: 14mm 15mm 15mm 15mm; }
+@page { size: Letter; margin: 12mm 14mm 13mm 14mm; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font: 10.2pt/1.45 "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; color: #161a22; margin: 0 auto;
-       max-width: 186mm; padding: 0; }
+body { font: 9.7pt/1.4 "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; color: #161a22; margin: 0 auto;
+       max-width: 188mm; padding: 0; }
 @media screen { body { padding: 28px 20px 60px; } }
 a { color: #1746b3; text-decoration: none; word-break: break-word; }
 .eyebrow { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #5b6472; font-weight: 600; }
 h1 { font-size: 23pt; line-height: 1.1; margin: 3px 0 4px; letter-spacing: -.01em; }
 .sub { color: #5b6472; font-size: 9.2pt; }
-h2 { font-size: 12.5pt; margin: 20px 0 7px; padding-top: 9px; border-top: 1.5px solid #161a22; break-after: avoid; }
-h3 { font-size: 10.6pt; margin: 15px 0 3px; break-after: avoid; }
+h2 { font-size: 12.5pt; margin: 16px 0 6px; padding-top: 8px; border-top: 1.5px solid #161a22; break-after: avoid; }
+h3 { font-size: 10.6pt; margin: 12px 0 3px; break-after: avoid; }
 p { margin: 0 0 6px; }
 .intro { color: #3d4553; margin-bottom: 8px; }
 .short { background: #f2f5fa; border-left: 3px solid #1746b3; padding: 9px 13px; margin: 12px 0 2px; }
@@ -151,8 +168,9 @@ table { border-collapse: collapse; width: 100%; font-size: 9.4pt; }
 th { text-align: left; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #5b6472; font-weight: 700;
      border-bottom: 1px solid #c9cfd8; padding: 3px 8px 4px 0; }
 td { vertical-align: top; padding: 5px 8px 5px 0; border-bottom: 1px solid #e6e9ee; }
-td.when { white-space: nowrap; font-weight: 600; width: 19%; }
-.item { border: 1px solid #d5dae2; border-radius: 6px; padding: 9px 12px 8px; margin: 8px 0; break-inside: avoid; }
+td.when { white-space: nowrap; font-weight: 600; width: 13%; }
+td.co { font-weight: 600; width: 17%; } td.srcs { width: 15%; } td.srcs a { word-break: normal; }
+.item { border: 1px solid #d5dae2; border-radius: 6px; padding: 7px 11px 6px; margin: 6px 0; break-inside: avoid; }
 .keep { break-inside: avoid; }
 .ihead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
 .num { font-weight: 700; color: #1746b3; min-width: 20px; }
@@ -161,10 +179,13 @@ td.when { white-space: nowrap; font-weight: 600; width: 19%; }
 .tag.checked { border-color: #1c7a4b; color: #14603a; } .tag.partly { border-color: #a86a00; color: #7d4f00; }
 .fb { font-size: 8pt; color: #5b6472; white-space: nowrap; } .fb b { display: inline-block; border: 1px solid #8a93a1;
      width: 15px; text-align: center; border-radius: 3px; margin-left: 3px; color: #3d4553; font-weight: 600; }
-dl { display: grid; grid-template-columns: 82px 1fr; gap: 2px 10px; margin: 0; }
+dl { display: grid; grid-template-columns: 78px 1fr; gap: 1px 10px; margin: 0; }
 dt { color: #5b6472; font-size: 8.6pt; padding-top: 1px; } dd { margin: 0; }
 .links { font-size: 8.4pt; }
 ul.out { margin: 0; padding-left: 15px; columns: 2; column-gap: 22px; font-size: 9.2pt; } ul.out li { margin: 2px 0; break-inside: avoid; }
+.reading { margin-top: 7px; }
+.tsrc { color: #5b6472; margin-top: 5px; }
+table { break-inside: auto; } tr { break-inside: avoid; }
 .respond { border: 1px solid #161a22; border-radius: 6px; padding: 9px 13px; margin-top: 8px; break-inside: avoid; }
 .foot { color: #5b6472; font-size: 8.4pt; margin-top: 14px; } .foot li { margin: 2px 0; }
 """
@@ -179,8 +200,11 @@ def _date(d: dt.date, short: bool = False) -> str:
 
 
 def _short_url(url: str) -> str:
-    u = re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
-    return u if len(u) <= 58 else u[:55] + "..."
+    return re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+
+
+def _links(sources: list[Source]) -> str:
+    return ", ".join(f'<a href="{_e(x.url)}">{_e(x.label)}</a>' for x in sources)
 
 
 def _item_html(n: int, it: Item) -> str:
@@ -208,8 +232,17 @@ def render_html(b: Brief) -> str:
                      f'<ul class="facts">{qs}</ul></div></div>')
     if b.timeline:
         rows = "".join(f'<tr><td class="when">{_e(r.when)}</td><td>{_e(r.need)}</td><td>{_e(r.implication)}</td></tr>' for r in b.timeline)
-        parts.append("<h2>Working backward from your dates</h2><table><tr><th>When</th><th>What has to be in place</th>"
-                     f"<th>What that means for funding</th></tr>{rows}</table>")
+        parts.append('<div class="keep"><h2>Working backward from your dates</h2><table><tr><th>When</th><th>What has to be in place</th>'
+                     f"<th>What that means for funding</th></tr>{rows}</table>" +
+                     (f'<p class="links tsrc">Sources for this table: {_links(b.timeline_sources)}</p>' if b.timeline_sources else "") + "</div>")
+    if b.comparables:
+        c = b.comparables
+        rows = "".join(
+            f'<tr><td class="co">{_e(r.company)}</td><td>{_e(r.round)}</td><td>{_e(r.lead)}</td><td>{_e(r.story)}</td>'
+            f'<td class="links srcs">{_links(r.sources)}</td></tr>' for r in c.rows)
+        parts.append(f'<div class="keep"><h2>{_e(c.title)}</h2>' + (f'<p class="intro">{_e(c.intro)}</p>' if c.intro else "") +
+                     "<table><tr><th>Company</th><th>Round</th><th>Led by</th><th>Raised on</th><th>Source</th></tr>"
+                     f"{rows}</table></div>" + (f'<p class="reading"><b>Our reading:</b> {_e(c.reading)}</p>' if c.reading else ""))
     codes = ", ".join(f"<b>{c}</b> = {t}" for c, t in FEEDBACK)
     parts.append(f'<h2>Suggestions</h2><p class="intro">Each entry was checked against the linked page on the date shown. '
                  f"Please mark each one: {codes}.</p>")
