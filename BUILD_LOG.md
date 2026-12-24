@@ -286,3 +286,15 @@ sections separated by page and a length under four pages.
 - `deshgraph funding` now reports the PDF's page count, so a brief that runs long is visible at once.
 - **Tests: 102 passing.** New: overview, investors and grants each start a page, and the comparables table sits
   with the investors.
+
+### 11c. Closing page, group breaks, and the request moved to page 1
+
+- "Also considered" and the method notes open their own final page (`closing_page`, on by default); a group can
+  start a new page without a heading (`new_page: true`). Items get more room between them.
+- The request for feedback now closes page 1 as a plain sentence ("Please mark each item on the pages that
+  follow...") instead of a boxed "How to respond" at the end. Readers see what is asked of them before the
+  items, and the tone is a request, not instructions.
+- Method notes should be two short bullets: how items were checked, and the usual caveats. Process detail
+  (which searches ran, what they covered) stays out of the document.
+- **Tests: 103 passing.** New: the closing page break is emitted once and sits before "Also considered"; a group
+  with `new_page` and no heading breaks the page without opening a section.
