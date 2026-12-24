@@ -87,3 +87,12 @@ def test_cli_writes_html_and_reports_a_refusal(tmp_path, capsys):
 def test_build_without_pdf(tmp_path):
     r = build(EXAMPLE, tmp_path, pdf=False)
     assert r["pdf"] is None and r["items"] == 5 and r["partly"] == 2
+
+
+def test_closing_page_and_group_breaks(tmp_path):
+    page = render_html(load_brief(EXAMPLE))
+    assert page.count('<div class="pb"></div>') == 1  # "Also considered" opens its own page by default
+    assert page.index('<div class="pb"></div>') < page.index("Also considered")
+    p = variant(tmp_path, lambda r: (r.update(closing_page=False), r["groups"][1].update(page="", new_page=True)))
+    page = render_html(load_brief(p))
+    assert page.count('<section class="page">') == 1 and page.count('<div class="pb"></div>') == 1

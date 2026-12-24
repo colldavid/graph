@@ -67,6 +67,7 @@ class Group(BaseModel):
     title: str
     intro: str = ""
     page: str = ""  # if set, this group starts a new printed page under this heading
+    new_page: bool = False  # start a new printed page without a page heading
     with_comparables: bool = False  # print the comparables table at the top of this group
     items: list[Item]
 
@@ -104,6 +105,7 @@ class Brief(BaseModel):
     comparables: Comparables | None = None
     groups: list[Group]
     left_out: list[LeftOut] = []
+    closing_page: bool = True  # "Also considered" and "How to respond" start a new printed page
     already_known: list[str] = []
     method: list[str] = []
 
@@ -151,15 +153,16 @@ CSS = """
         @bottom-left { content: "__FOOT__"; font: 7.5pt Arial, Helvetica, sans-serif; color: #555; }
         @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt Arial, Helvetica, sans-serif; color: #555; } }
 * { box-sizing: border-box; }
-body { font: 9pt/1.27 Arial, Helvetica, sans-serif; color: #000; margin: 0 auto; max-width: 182mm; }
+body { font: 9pt/1.32 Arial, Helvetica, sans-serif; color: #000; margin: 0 auto; max-width: 182mm; }
 @media screen { body { padding: 24px 18px 60px; } .page { border-top: 1px dashed #999; margin-top: 28px; padding-top: 8px; } }
 a { color: #1f3f86; text-decoration: none; }
 h1 { font-size: 16pt; margin: 0 0 2px; }
 .meta { font-size: 8.8pt; color: #333; padding-bottom: 6px; border-bottom: 1.2pt solid #000; margin-bottom: 4px; }
 h2 { font-size: 11pt; margin: 9px 0 3px; padding-bottom: 2px; border-bottom: .6pt solid #000; break-after: avoid; }
-h3 { font-size: 9.6pt; margin: 7px 0 2px; break-after: avoid; }
+h3 { font-size: 9.6pt; margin: 10px 0 3px; break-after: avoid; }
 .page { break-before: page; }
 .page > h2:first-child { margin-top: 0; }
+.pb { break-before: page; height: 0; margin: 0; }
 p { margin: 0 0 4px; }
 ul { margin: 0 0 3px; padding-left: 14px; } li { margin: 0 0 1.5px; }
 .intro { margin-bottom: 5px; }
@@ -173,16 +176,16 @@ tr { break-inside: avoid; }
 td.when { white-space: nowrap; font-weight: bold; width: 12%; }
 td.co { font-weight: bold; width: 17%; } td.srcs { width: 14%; font-size: 8pt; }
 .small { font-size: 8pt; color: #333; }
-.item { margin: 0 0 5px; break-inside: avoid; }
-.ih { display: flex; align-items: baseline; gap: 6px; border-bottom: .4pt solid #bbb; margin-bottom: 2px; }
+.item { margin: 0 0 10px; break-inside: avoid; }
+.ih { display: flex; align-items: baseline; gap: 6px; border-bottom: .4pt solid #bbb; margin-bottom: 3px; }
 .ih .name { font-weight: bold; font-size: 9.8pt; }
 .ih .kind { color: #444; font-size: 8.4pt; flex: 1; }
 .marks { font-size: 7.6pt; color: #333; white-space: nowrap; }
 .bx { display: inline-block; width: 7.5pt; height: 7.5pt; border: .7pt solid #333; margin: 0 2px -1px 7px; }
-.item p { margin: 0 0 1px; }
+.item p { margin: 0 0 2px; }
 .lab { font-weight: bold; }
 .srcline { font-size: 8pt; color: #333; }
-ul.out { columns: 2; column-gap: 18px; font-size: 8.3pt; } ul.out li { break-inside: avoid; }
+ul.out { columns: 2; column-gap: 18px; font-size: 8.6pt; } ul.out li { break-inside: avoid; margin-bottom: 3px; }
 .respond { border: .6pt solid #000; padding: 4px 7px; margin-top: 6px; break-inside: avoid; }
 .notes { font-size: 7.6pt; color: #444; margin-top: 6px; } .notes li { margin: 0 0 1px; }
 """
@@ -259,12 +262,16 @@ def render_html(b: Brief) -> str:
                 parts.append("</section>")
             parts.append(f'<section class="page"><h2>{_e(g.page)}</h2>')
             open_page = True
+        if g.new_page and not g.page:
+            parts.append('<div class="pb"></div>')
         if g.with_comparables and b.comparables:
             parts.append(_comparables_html(b.comparables))
         parts.append(f"<h3>{_e(g.title)}</h3>" + (f'<p class="intro">{_e(g.intro)}</p>' if g.intro else ""))
         for it in g.items:
             n += 1
             parts.append(_item_html(n, it))
+    if b.closing_page:
+        parts.append('<div class="pb"></div>')
     if b.left_out:
         parts.append('<h3>Also considered, and why we left it out</h3><ul class="out">' +
                      "".join(f"<li><b>{_e(x.name)}:</b> {_e(x.reason)}</li>" for x in b.left_out) + "</ul>")
