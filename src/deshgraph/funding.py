@@ -184,7 +184,7 @@ td.co { font-weight: bold; width: 17%; } td.srcs { width: 14%; font-size: 8pt; }
 .srcline { font-size: 8pt; color: #333; }
 ul.out { columns: 2; column-gap: 18px; font-size: 8.3pt; } ul.out li { break-inside: avoid; }
 .respond { border: .6pt solid #000; padding: 4px 7px; margin-top: 6px; break-inside: avoid; }
-.notes { font-size: 8pt; color: #333; } .notes li { margin: 0 0 1px; }
+.notes { font-size: 7.6pt; color: #444; margin-top: 6px; } .notes li { margin: 0 0 1px; }
 """
 
 
@@ -249,9 +249,6 @@ def render_html(b: Brief) -> str:
         parts.append("<h2>Working backward from your dates</h2><table><tr><th>When</th><th>What has to be in place</th>"
                      f"<th>What it means for funding</th></tr>{rows}</table>" +
                      (f'<p class="small">Sources for this table: {_links(b.timeline_sources)}</p>' if b.timeline_sources else ""))
-    if b.method:
-        parts.append('<h3>How this brief was prepared</h3><ul class="notes">' +
-                     "".join(f"<li>{_e(m)}</li>" for m in b.method) + "</ul>")
     placed = any(g.with_comparables for g in b.groups)
     if b.comparables and not placed:
         parts.append(f'<section class="page"><h2>Comparable companies</h2>{_comparables_html(b.comparables)}</section>')
@@ -274,6 +271,8 @@ def render_html(b: Brief) -> str:
     codes = ", ".join(f"{c} = {t}" for c, t in FEEDBACK)
     parts.append('<div class="respond"><span class="lab">How to respond:</span> tick a box for each item, or reply with '
                  f"numbers and letters ({codes}), for example <i>1 N, 2 K</i>. Tell us what we missed or got wrong.</div>")
+    if b.method:
+        parts.append('<ul class="notes">' + "".join(f"<li>{_e(m)}</li>" for m in b.method) + "</ul>")
     if open_page:
         parts.append("</section>")
     title = f"Funding brief: {b.company}"
