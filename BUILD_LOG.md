@@ -273,3 +273,16 @@ now, by the agent later); this is the gate every brief passes through before any
   layout that keeps each table and each heading with what follows it.
 - **Tests: 101 passing.** New: the example renders; unverified, unsourced, undated and already-known entries
   are each refused; a comparable without a source is refused; the command reports a refusal.
+
+### 11b. Briefs reworked into a plain three-page document
+
+Feedback on the first real briefs: they should read like a standard document, not a generated report, with
+sections separated by page and a length under four pages.
+
+- New layout: Arial, black text, ruled headings and tables, page numbers in the footer, tick boxes beside each
+  item. Page 1 is the overview (summary, what we understood, questions, the timeline, how the brief was
+  prepared). Each group can open a new printed page (`page:` in the YAML), so investors and grants each get
+  their own page; `with_comparables: true` puts the comparables table at the top of the investors page.
+- `deshgraph funding` now reports the PDF's page count, so a brief that runs long is visible at once.
+- **Tests: 102 passing.** New: overview, investors and grants each start a page, and the comparables table sits
+  with the investors.

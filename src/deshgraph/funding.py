@@ -66,6 +66,8 @@ class Item(BaseModel):
 class Group(BaseModel):
     title: str
     intro: str = ""
+    page: str = ""  # if set, this group starts a new printed page under this heading
+    with_comparables: bool = False  # print the comparables table at the top of this group
     items: list[Item]
 
 
@@ -141,53 +143,48 @@ def load_brief(path: str | Path) -> Brief:
 
 
 # ---------------------------------------------------------------------------
-# rendering
+# rendering: a plain, standard document. Page 1 is the overview; each group with a `page` heading
+# starts a new printed page (investors, grants, ...). Arial, black text, thin rules, page numbers.
 
 CSS = """
-@page { size: Letter; margin: 12mm 14mm 13mm 14mm; }
+@page { size: Letter; margin: 13mm 16mm 14mm 16mm;
+        @bottom-left { content: "__FOOT__"; font: 7.5pt Arial, Helvetica, sans-serif; color: #555; }
+        @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt Arial, Helvetica, sans-serif; color: #555; } }
 * { box-sizing: border-box; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font: 9.7pt/1.4 "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; color: #161a22; margin: 0 auto;
-       max-width: 188mm; padding: 0; }
-@media screen { body { padding: 28px 20px 60px; } }
-a { color: #1746b3; text-decoration: none; word-break: break-word; }
-.eyebrow { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #5b6472; font-weight: 600; }
-h1 { font-size: 23pt; line-height: 1.1; margin: 3px 0 4px; letter-spacing: -.01em; }
-.sub { color: #5b6472; font-size: 9.2pt; }
-h2 { font-size: 12.5pt; margin: 16px 0 6px; padding-top: 8px; border-top: 1.5px solid #161a22; break-after: avoid; }
-h3 { font-size: 10.6pt; margin: 12px 0 3px; break-after: avoid; }
-p { margin: 0 0 6px; }
-.intro { color: #3d4553; margin-bottom: 8px; }
-.short { background: #f2f5fa; border-left: 3px solid #1746b3; padding: 9px 13px; margin: 12px 0 2px; }
-.short ul { margin: 0; padding-left: 16px; } .short li { margin: 3px 0; }
-.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
-ul.facts { margin: 0; padding-left: 15px; } ul.facts li { margin: 2.5px 0; }
-.src { color: #7a8391; font-size: 8pt; white-space: nowrap; }
-.label { font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5b6472; margin-bottom: 4px; }
-table { border-collapse: collapse; width: 100%; font-size: 9.4pt; }
-th { text-align: left; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #5b6472; font-weight: 700;
-     border-bottom: 1px solid #c9cfd8; padding: 3px 8px 4px 0; }
-td { vertical-align: top; padding: 5px 8px 5px 0; border-bottom: 1px solid #e6e9ee; }
-td.when { white-space: nowrap; font-weight: 600; width: 13%; }
-td.co { font-weight: 600; width: 17%; } td.srcs { width: 15%; } td.srcs a { word-break: normal; }
-.item { border: 1px solid #d5dae2; border-radius: 6px; padding: 7px 11px 6px; margin: 6px 0; break-inside: avoid; }
-.keep { break-inside: avoid; }
-.ihead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-.num { font-weight: 700; color: #1746b3; min-width: 20px; }
-.iname { font-weight: 700; font-size: 11pt; flex: 1; }
-.tag { font-size: 7.6pt; border: 1px solid #c9cfd8; border-radius: 9px; padding: 0 7px; color: #3d4553; white-space: nowrap; }
-.tag.checked { border-color: #1c7a4b; color: #14603a; } .tag.partly { border-color: #a86a00; color: #7d4f00; }
-.fb { font-size: 8pt; color: #5b6472; white-space: nowrap; } .fb b { display: inline-block; border: 1px solid #8a93a1;
-     width: 15px; text-align: center; border-radius: 3px; margin-left: 3px; color: #3d4553; font-weight: 600; }
-dl { display: grid; grid-template-columns: 78px 1fr; gap: 1px 10px; margin: 0; }
-dt { color: #5b6472; font-size: 8.6pt; padding-top: 1px; } dd { margin: 0; }
-.links { font-size: 8.4pt; }
-ul.out { margin: 0; padding-left: 15px; columns: 2; column-gap: 22px; font-size: 9.2pt; } ul.out li { margin: 2px 0; break-inside: avoid; }
-.reading { margin-top: 7px; }
-.tsrc { color: #5b6472; margin-top: 5px; }
-table { break-inside: auto; } tr { break-inside: avoid; }
-.respond { border: 1px solid #161a22; border-radius: 6px; padding: 9px 13px; margin-top: 8px; break-inside: avoid; }
-.foot { color: #5b6472; font-size: 8.4pt; margin-top: 14px; } .foot li { margin: 2px 0; }
+body { font: 9pt/1.27 Arial, Helvetica, sans-serif; color: #000; margin: 0 auto; max-width: 182mm; }
+@media screen { body { padding: 24px 18px 60px; } .page { border-top: 1px dashed #999; margin-top: 28px; padding-top: 8px; } }
+a { color: #1f3f86; text-decoration: none; }
+h1 { font-size: 16pt; margin: 0 0 2px; }
+.meta { font-size: 8.8pt; color: #333; padding-bottom: 6px; border-bottom: 1.2pt solid #000; margin-bottom: 4px; }
+h2 { font-size: 11pt; margin: 9px 0 3px; padding-bottom: 2px; border-bottom: .6pt solid #000; break-after: avoid; }
+h3 { font-size: 9.6pt; margin: 7px 0 2px; break-after: avoid; }
+.page { break-before: page; }
+.page > h2:first-child { margin-top: 0; }
+p { margin: 0 0 4px; }
+ul { margin: 0 0 3px; padding-left: 14px; } li { margin: 0 0 1.5px; }
+.intro { margin-bottom: 5px; }
+.cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.cols h3 { margin-top: 2px; }
+.ref { color: #555; font-size: 8pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 2px 0 3px; }
+th { text-align: left; font-weight: bold; background: #e9e9e9; border: .5pt solid #888; padding: 2px 5px; }
+td { vertical-align: top; border: .5pt solid #888; padding: 2px 5px; }
+tr { break-inside: avoid; }
+td.when { white-space: nowrap; font-weight: bold; width: 12%; }
+td.co { font-weight: bold; width: 17%; } td.srcs { width: 14%; font-size: 8pt; }
+.small { font-size: 8pt; color: #333; }
+.item { margin: 0 0 5px; break-inside: avoid; }
+.ih { display: flex; align-items: baseline; gap: 6px; border-bottom: .4pt solid #bbb; margin-bottom: 2px; }
+.ih .name { font-weight: bold; font-size: 9.8pt; }
+.ih .kind { color: #444; font-size: 8.4pt; flex: 1; }
+.marks { font-size: 7.6pt; color: #333; white-space: nowrap; }
+.bx { display: inline-block; width: 7.5pt; height: 7.5pt; border: .7pt solid #333; margin: 0 2px -1px 7px; }
+.item p { margin: 0 0 1px; }
+.lab { font-weight: bold; }
+.srcline { font-size: 8pt; color: #333; }
+ul.out { columns: 2; column-gap: 18px; font-size: 8.3pt; } ul.out li { break-inside: avoid; }
+.respond { border: .6pt solid #000; padding: 4px 7px; margin-top: 6px; break-inside: avoid; }
+.notes { font-size: 8pt; color: #333; } .notes li { margin: 0 0 1px; }
 """
 
 
@@ -207,66 +204,89 @@ def _links(sources: list[Source]) -> str:
     return ", ".join(f'<a href="{_e(x.url)}">{_e(x.label)}</a>' for x in sources)
 
 
+def _marks() -> str:
+    labels = {"N": "New", "K": "Knew", "X": "Not a fit"}
+    return '<span class="marks">' + "".join(f'<span class="bx"></span>{labels[c]}' for c, _ in FEEDBACK) + "</span>"
+
+
 def _item_html(n: int, it: Item) -> str:
-    rows = [("Why it fits", it.fit), ("What we found", it.found), ("Timing", it.timing), ("First step", it.next_step),
-            ("Watch out", it.caution)]
-    dl = "".join(f"<dt>{_e(k)}</dt><dd>{_e(v)}</dd>" for k, v in rows if v)
-    links = " &nbsp;·&nbsp; ".join(f'<a href="{_e(s.url)}">{_e(s.label)}</a> <span class="src">({_e(_short_url(s.url))})</span>' for s in it.sources)
-    dl += f'<dt>Sources</dt><dd class="links">{links} <span class="src">· checked {_date(it.checked, True)}</span></dd>'
-    fb = "".join(f"<b>{c}</b>" for c, _ in FEEDBACK)
-    return (f'<div class="item"><div class="ihead"><span class="num">{n}</span><span class="iname">{_e(it.name)}</span>'
-            f'<span class="tag">{_e(it.kind)}</span><span class="tag {it.status}">{STATUS_LABEL[it.status]}</span>'
-            f'<span class="fb">{fb}</span></div><dl>{dl}</dl></div>')
+    body = " ".join(x for x in (it.fit, it.found) if x)
+    out = [f'<div class="item"><div class="ih"><span class="name">{n}. {_e(it.name)}</span>'
+           f'<span class="kind">{_e(it.kind)}</span>{_marks()}</div><p>{_e(body)}</p>']
+    for label, text in (("Timing", it.timing), ("Next step", it.next_step), ("Caution", it.caution)):
+        if text:
+            out.append(f'<p><span class="lab">{label}:</span> {_e(text)}</p>')
+    srcs = ", ".join(f'<a href="{_e(s.url)}">{_e(s.label)}</a> ({_e(_short_url(s.url))})' for s in it.sources)
+    out.append(f'<p class="srcline">Sources: {srcs}. {STATUS_LABEL[it.status]} {_date(it.checked, True)}'
+               + (" (see caution)" if it.status == "partly" else "") + ".</p></div>")
+    return "".join(out)
+
+
+def _comparables_html(c: Comparables) -> str:
+    rows = "".join(
+        f'<tr><td class="co">{_e(r.company)}</td><td>{_e(r.round)}</td><td>{_e(r.lead)}</td><td>{_e(r.story)}</td>'
+        f'<td class="srcs">{_links(r.sources)}</td></tr>' for r in c.rows)
+    return (f"<h3>{_e(c.title)}</h3>" + (f'<p class="intro">{_e(c.intro)}</p>' if c.intro else "") +
+            "<table><tr><th>Company</th><th>Round</th><th>Led by</th><th>Why it is comparable</th><th>Source</th></tr>"
+            f"{rows}</table>" + (f'<p><span class="lab">Our reading:</span> {_e(c.reading)}</p>' if c.reading else ""))
 
 
 def render_html(b: Brief) -> str:
-    parts = [f'<div class="eyebrow">Funding brief · {_e(b.stage)}</div><h1>{_e(b.company)}</h1>',
-             f'<div class="sub">Prepared {_date(b.prepared)}' + (f" · {_e(b.prepared_by)}" if b.prepared_by else "") + "</div>"]
+    meta = " · ".join(x for x in ("Funding brief", b.stage, f"Prepared by {b.prepared_by}" if b.prepared_by else "",
+                                  _date(b.prepared)) if x)
+    parts = [f"<h1>{_e(b.company)}</h1>", f'<div class="meta">{_e(meta)}</div>']
     if b.in_short:
-        parts.append('<div class="short"><ul>' + "".join(f"<li>{_e(s)}</li>" for s in b.in_short) + "</ul></div>")
+        parts.append("<h2>Summary</h2><ul>" + "".join(f"<li>{_e(s)}</li>" for s in b.in_short) + "</ul>")
     if b.understood or b.questions:
-        facts = "".join(f"<li>{_e(f.text)}" + (f' <span class="src">[{_e(f.source)}]</span>' if f.source else "") + "</li>" for f in b.understood)
+        facts = "".join(f"<li>{_e(f.text)}" + (f' <span class="ref">({_e(f.source)})</span>' if f.source else "") + "</li>"
+                        for f in b.understood)
         qs = "".join(f"<li>{_e(q)}</li>" for q in b.questions)
-        parts.append('<h2>What we understood</h2><div class="cols"><div><div class="label">From your materials</div>'
-                     f'<ul class="facts">{facts}</ul></div><div><div class="label">Please confirm or correct</div>'
-                     f'<ul class="facts">{qs}</ul></div></div>')
+        parts.append(f'<h2>What we understood</h2><div class="cols"><div><h3>From your materials</h3><ul>{facts}</ul></div>'
+                     f"<div><h3>Please confirm or correct</h3><ul>{qs}</ul></div></div>")
     if b.timeline:
-        rows = "".join(f'<tr><td class="when">{_e(r.when)}</td><td>{_e(r.need)}</td><td>{_e(r.implication)}</td></tr>' for r in b.timeline)
-        parts.append('<div class="keep"><h2>Working backward from your dates</h2><table><tr><th>When</th><th>What has to be in place</th>'
-                     f"<th>What that means for funding</th></tr>{rows}</table>" +
-                     (f'<p class="links tsrc">Sources for this table: {_links(b.timeline_sources)}</p>' if b.timeline_sources else "") + "</div>")
-    if b.comparables:
-        c = b.comparables
-        rows = "".join(
-            f'<tr><td class="co">{_e(r.company)}</td><td>{_e(r.round)}</td><td>{_e(r.lead)}</td><td>{_e(r.story)}</td>'
-            f'<td class="links srcs">{_links(r.sources)}</td></tr>' for r in c.rows)
-        parts.append(f'<div class="keep"><h2>{_e(c.title)}</h2>' + (f'<p class="intro">{_e(c.intro)}</p>' if c.intro else "") +
-                     "<table><tr><th>Company</th><th>Round</th><th>Led by</th><th>Raised on</th><th>Source</th></tr>"
-                     f"{rows}</table></div>" + (f'<p class="reading"><b>Our reading:</b> {_e(c.reading)}</p>' if c.reading else ""))
-    codes = ", ".join(f"<b>{c}</b> = {t}" for c, t in FEEDBACK)
-    parts.append(f'<h2>Suggestions</h2><p class="intro">Each entry was checked against the linked page on the date shown. '
-                 f"Please mark each one: {codes}.</p>")
-    n = 0
-    for g in b.groups:
-        head = f"<h3>{_e(g.title)}</h3>" + (f'<p class="intro">{_e(g.intro)}</p>' if g.intro else "")
-        for i, it in enumerate(g.items):
-            n += 1
-            card = _item_html(n, it)
-            parts.append(f'<div class="keep">{head}{card}</div>' if i == 0 else card)
-        if not g.items:
-            parts.append(head)
-    if b.left_out:
-        parts.append('<h2>Looked at and left out</h2><ul class="out">' +
-                     "".join(f"<li><b>{_e(x.name)}</b>: {_e(x.reason)}</li>" for x in b.left_out) + "</ul>")
-    parts.append('<div class="respond"><div class="label">How to respond</div>Reply with each number and a letter '
-                 f"({codes}), for example <i>1 N, 2 K, 3 X</i>. Then tell us what we missed, and correct anything in "
-                 "<i>What we understood</i>. Your marks are how this gets better for the next company.</div>")
+        rows = "".join(f'<tr><td class="when">{_e(r.when)}</td><td>{_e(r.need)}</td><td>{_e(r.implication)}</td></tr>'
+                       for r in b.timeline)
+        parts.append("<h2>Working backward from your dates</h2><table><tr><th>When</th><th>What has to be in place</th>"
+                     f"<th>What it means for funding</th></tr>{rows}</table>" +
+                     (f'<p class="small">Sources for this table: {_links(b.timeline_sources)}</p>' if b.timeline_sources else ""))
     if b.method:
-        parts.append('<ul class="foot">' + "".join(f"<li>{_e(m)}</li>" for m in b.method) + "</ul>")
+        parts.append('<h3>How this brief was prepared</h3><ul class="notes">' +
+                     "".join(f"<li>{_e(m)}</li>" for m in b.method) + "</ul>")
+    placed = any(g.with_comparables for g in b.groups)
+    if b.comparables and not placed:
+        parts.append(f'<section class="page"><h2>Comparable companies</h2>{_comparables_html(b.comparables)}</section>')
+    n, open_page = 0, False
+    for g in b.groups:
+        if g.page:
+            if open_page:
+                parts.append("</section>")
+            parts.append(f'<section class="page"><h2>{_e(g.page)}</h2>')
+            open_page = True
+        if g.with_comparables and b.comparables:
+            parts.append(_comparables_html(b.comparables))
+        parts.append(f"<h3>{_e(g.title)}</h3>" + (f'<p class="intro">{_e(g.intro)}</p>' if g.intro else ""))
+        for it in g.items:
+            n += 1
+            parts.append(_item_html(n, it))
+    if b.left_out:
+        parts.append('<h3>Also considered, and why we left it out</h3><ul class="out">' +
+                     "".join(f"<li><b>{_e(x.name)}:</b> {_e(x.reason)}</li>" for x in b.left_out) + "</ul>")
+    codes = ", ".join(f"{c} = {t}" for c, t in FEEDBACK)
+    parts.append('<div class="respond"><span class="lab">How to respond:</span> tick a box for each item, or reply with '
+                 f"numbers and letters ({codes}), for example <i>1 N, 2 K</i>. Tell us what we missed or got wrong.</div>")
+    if open_page:
+        parts.append("</section>")
     title = f"Funding brief: {b.company}"
+    foot = f"{b.company} · Funding brief · {b.stage}".replace("\\", "").replace('"', "'")
+    css = CSS.replace("__FOOT__", foot)
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{_e(title)}</title>'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1"><style>{CSS}</style></head>'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><style>{css}</style></head>'
             f'<body>{"".join(parts)}</body></html>')
+
+
+def pdf_pages(pdf_path: Path) -> int:
+    """Count pages in a PDF written by Chromium (page objects are not compressed there)."""
+    return len(re.findall(rb"/Type\s*/Page(?!s)", Path(pdf_path).read_bytes()))
 
 
 BROWSERS = (
@@ -312,4 +332,5 @@ def build(yaml_path: str | Path, out_dir: str | Path | None = None, pdf: bool = 
         pdf_path = out / f"{src.stem}.pdf"
         if write_pdf(html_path, pdf_path):
             result["pdf"] = pdf_path
+            result["pages"] = pdf_pages(pdf_path)
     return result

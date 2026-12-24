@@ -28,9 +28,17 @@ def test_example_renders_with_every_entry_numbered_and_sourced():
     for it in brief.items():
         assert it.name in page and it.sources[0].url in page
     assert "Partly checked" in page and "checked Dec. 1, 2026" in page
-    assert "new and useful" in page and "Looked at and left out" in page
+    assert "new and useful" in page and "Also considered" in page
     # the comparables table and the timeline's sources are rendered, with our inference labelled as ours
     assert "Gridline Sensing" in page and "Our reading:" in page and "Sources for this table" in page
+
+
+def test_each_section_starts_its_own_page_and_comparables_sit_with_investors():
+    page = render_html(load_brief(EXAMPLE))
+    assert page.count('<section class="page">') == 2  # overview is page 1; investors and grants each start a page
+    investors = page.split('<section class="page"><h2>Investors</h2>')[1].split("</section>")[0]
+    assert "Gridline Sensing" in investors and "Harbor Row Climate Seed" in investors
+    assert "Arial" in page and "counter(pages)" in page
 
 
 def test_a_comparable_without_a_source_is_refused(tmp_path):

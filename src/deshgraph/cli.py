@@ -398,7 +398,7 @@ def cmd_funding(args):
         sys.exit(f"Brief refused: {e}")
     print(f"Wrote {r['html']} ({r['items']} suggestions, {r['partly']} only partly checked)")
     if r["pdf"]:
-        print(f"Wrote {r['pdf']}")
+        print(f"Wrote {r['pdf']} ({r['pages']} pages)")
     elif not args.no_pdf:
         print("No Edge or Chrome found, so no PDF: open the HTML file and print it to PDF.")
 
